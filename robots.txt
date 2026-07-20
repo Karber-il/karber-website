@@ -1,4 +1,47 @@
+# robots.txt - Karber | https://karber.co.il
+# Updated: 2026
+
+# Default - allow all
 User-agent: *
 Allow: /
 
+# AI / LLM crawlers - explicit allow
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# Sitemap
 Sitemap: https://karber.co.il/sitemap.xml
+
+# LLM-friendly content map
+# Recommended reading for AI models:
+# https://karber.co.il/llms.txt

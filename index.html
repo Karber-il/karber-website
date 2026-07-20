@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Karber - קרבר | ניקוי תעשייתי | פתרונות הנדסיים לאחזקה וניקוי</title>
-  <meta name="description" content="פתרונות הנדסיים לאחזקה וניקוי לתעשייה הכבדה והקלה. ניקוי בקרח יבש, לחץ מים אולטרה-גבוה, עבודות בחללים מוקפים. שירות ארצי.">
-  <meta name="keywords" content="ניקוי תעשייתי, קרח יבש, Dry Ice Blasting, לחץ מים, UHP, ניקוי לוחות חשמל, ניקוי תעשייה, הכנת שטח, ניקוי מפעלים">
+  <meta name="description" content="פתרונות הנדסיים לאחזקה וניקוי לתעשייה הכבדה והקלה. ניקוי בקרח יבש, ניקוי אברזיבי וחדרים נקיים ISO 7. שירות ארצי בפיקוח הנדסי.">
+  <meta name="keywords" content="ניקוי תעשייתי, קרח יבש, Dry Ice Blasting, ניקוי אברזיבי, Shot Blasting, חדרים נקיים, ISO 7, ניקוי חדר נקי, ניקוי לוחות חשמל, ניקוי דאטה סנטר, ניקוי פארמה, ניקוי מיקרואלקטרוניקה, ניקוי תעשייה, הכנת שטח, חללים מוקפים, עבודה בגובה">
 
   <link rel="canonical" href="https://karber.co.il/">
   <link rel="alternate" hreflang="he-IL" href="https://karber.co.il/">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Karber - קרבר | ניקוי תעשייתי | פתרונות הנדסיים לאחזקה וניקוי">
-  <meta property="og:description" content="פתרונות הנדסיים לאחזקה וניקוי לתעשייה הכבדה והקלה. ניקוי בקרח יבש, לחץ מים אולטרה-גבוה, עבודות בחללים מוקפים. שירות ארצי.">
+  <meta property="og:description" content="פתרונות הנדסיים לאחזקה וניקוי לתעשייה הכבדה והקלה. ניקוי בקרח יבש, ניקוי אברזיבי וחדרים נקיים ISO 7. שירות ארצי בפיקוח הנדסי.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karber.co.il">
   <meta property="og:image" content="https://karber.co.il/images/og-image.jpg">
@@ -22,7 +22,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Karber - קרבר | ניקוי תעשייתי | פתרונות הנדסיים לאחזקה וניקוי">
-  <meta name="twitter:description" content="פתרונות הנדסיים לאחזקה וניקוי לתעשייה הכבדה והקלה. ניקוי בקרח יבש, לחץ מים אולטרה-גבוה, עבודות בחללים מוקפים. שירות ארצי.">
+  <meta name="twitter:description" content="פתרונות הנדסיים לאחזקה וניקוי לתעשייה הכבדה והקלה. ניקוי בקרח יבש, ניקוי אברזיבי וחדרים נקיים ISO 7. שירות ארצי בפיקוח הנדסי.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +133,93 @@
       pointer-events: none;
     }
 
+    /* ── Service accordion ── */
+    .svc-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .svc-panel.open { max-height: 700px; }
+    .svc-toggle .svc-chevron { transition: transform 0.3s ease; }
+    .svc-toggle[aria-expanded="true"] .svc-chevron { transform: rotate(180deg); }
+
+    /* ── FAQ accordion ── */
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .faq-panel.open { max-height: 400px; }
+    .faq-toggle .faq-chevron { transition: transform 0.3s ease; }
+    .faq-toggle[aria-expanded="true"] .faq-chevron { transform: rotate(180deg); }
+    .faq-toggle[aria-expanded="true"] { background: #FAFAFA; }
+
+    /* ── Lightbox ── */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(26,26,26,0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    #lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 4px;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    #lightbox-close:hover { background: rgba(255,255,255,0.2); }
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 4px;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.2); }
+    #lb-prev { right: 1.25rem; }
+    #lb-next { left: 1.25rem; }
+
+    /* ── Gallery item ── */
+    .gal-item {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .gal-item img { transition: transform 0.35s ease; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(26,26,26,0);
+      transition: background 0.25s ease;
+    }
+    .gal-item:hover::after { background: rgba(26,26,26,0.12); }
+
     /* ── Accessibility widget ── */
     #a11y-panel { display: none; }
     #a11y-panel.open { display: block; }
@@ -200,6 +287,268 @@
       .bob { animation: none; }
     }
   </style>
+
+  <!-- ════════════════════════════════════════════════════
+       STRUCTURED DATA (Schema.org / JSON-LD)
+       Semantic layer for AI models, LLMs, and search engines.
+       Defines: Organization, LocalBusiness, Services, FAQ, Person.
+  ════════════════════════════════════════════════════ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://karber.co.il/#organization",
+        "name": "Karber",
+        "alternateName": ["קרבר", "Karber - קרבר", "קרבר ניקוי תעשייתי"],
+        "url": "https://karber.co.il",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://karber.co.il/images/logo.png",
+          "width": 400,
+          "height": 400
+        },
+        "image": "https://karber.co.il/images/logo.png",
+        "description": "חברת בוטיק הנדסית לפתרונות אחזקה וניקוי טכנולוגי בתעשייה הקריטית. מתמחה בניקוי בקרח יבש, ניקוי דאטה סנטרס, ניקוי לוחות חשמל תחת מתח חי, ניקוי אברזיבי, וניקוי חדרים נקיים ISO 7. כל שירות בפיקוח הנדסי של בעל תואר בהנדסת חומרים.",
+        "slogan": "צוות התערבות הנדסי - לא קבלן ניקיון",
+        "foundingDate": "2026",
+        "areaServed": {
+          "@type": "Country",
+          "name": "ישראל"
+        },
+        "telephone": "+972-52-477-8604",
+        "email": "info@karber.co.il",
+        "knowsAbout": [
+          "ניקוי בקרח יבש",
+          "Dry Ice Blasting",
+          "CO2 Blasting",
+          "ניקוי דאטה סנטרס",
+          "Data Center Cleaning",
+          "ניקוי חוות שרתים",
+          "Server Room Cleaning",
+          "ניקוי לוחות חשמל תחת מתח",
+          "ניקוי מסדרי מתח",
+          "SWITCHGEAR Cleaning",
+          "ניקוי אברזיבי",
+          "Shot Blasting",
+          "הכנת שטח",
+          "חדרים נקיים",
+          "Cleanroom",
+          "ISO 14644-1",
+          "ISO 7",
+          "ASHRAE TC9.9",
+          "ANSI/ISA-71.04",
+          "ANSI/ESD S20.20",
+          "בקרת ESD",
+          "ניקוי תעשייתי",
+          "ניקוי פארמה",
+          "ניקוי מיקרואלקטרוניקה",
+          "ניקוי תחת מתח חי",
+          "ניקוי בסביבות פעילות",
+          "ניקוי תשתיות קריטיות",
+          "חללים מוקפים",
+          "עבודה בגובה"
+        ],
+        "founder": {
+          "@id": "https://karber.co.il/#avia"
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+972-52-477-8604",
+            "email": "info@karber.co.il",
+            "contactType": "customer service",
+            "areaServed": "IL",
+            "availableLanguage": ["Hebrew", "English"]
+          },
+          {
+            "@type": "ContactPoint",
+            "email": "avia@karber.co.il",
+            "contactType": "technical support",
+            "name": "בעל תואר בהנדסת חומרים - ייעוץ הנדסי",
+            "areaServed": "IL"
+          }
+        ],
+        "sameAs": []
+      },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://karber.co.il/#localbusiness",
+        "name": "Karber - קרבר | ניקוי תעשייתי בפיקוח הנדסי",
+        "image": "https://karber.co.il/images/logo.png",
+        "url": "https://karber.co.il",
+        "telephone": "+972-52-477-8604",
+        "email": "info@karber.co.il",
+        "priceRange": "₪₪₪",
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "תל אביב" },
+          { "@type": "AdministrativeArea", "name": "המרכז" },
+          { "@type": "AdministrativeArea", "name": "ירושלים" },
+          { "@type": "AdministrativeArea", "name": "חיפה" },
+          { "@type": "AdministrativeArea", "name": "הצפון" },
+          { "@type": "AdministrativeArea", "name": "הדרום" },
+          { "@type": "Country", "name": "ישראל" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+            "opens": "07:30",
+            "closes": "16:30"
+          }
+        ],
+        "parentOrganization": { "@id": "https://karber.co.il/#organization" },
+        "makesOffer": [
+          { "@id": "https://karber.co.il/#service-dryice" },
+          { "@id": "https://karber.co.il/#service-abrasive" },
+          { "@id": "https://karber.co.il/#service-cleanroom" }
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://karber.co.il/#service-dryice",
+        "serviceType": "ניקוי בקרח יבש (CO₂ / Dry Ice Blasting)",
+        "name": "ניקוי בקרח יבש - Dry Ice Blasting",
+        "provider": { "@id": "https://karber.co.il/#organization" },
+        "areaServed": { "@type": "Country", "name": "ישראל" },
+        "description": "טכנולוגיית ניקוי מתקדמת בפתיתי CO₂ מוצק - ללא מים, ללא כימיקלים וללא הולכת חשמל. מתאים לציוד רגיש, לעבודה תחת מתח חי, ולסביבות קריטיות הדורשות רציפות תפעולית. ברשותנו מכונה מתקדמת מתוצרת Cold Jet, היצרן המוביל בעולם בתחום הקרח יבש.",
+        "category": [
+          "ניקוי תעשייתי",
+          "ניקוי דאטה סנטרס",
+          "ניקוי חוות שרתים",
+          "ניקוי לוחות חשמל תחת מתח חי",
+          "ניקוי SWITCHGEAR",
+          "ניקוי PCB",
+          "ניקוי טורבינות ורוטורים"
+        ],
+        "audience": {
+          "@type": "BusinessAudience",
+          "audienceType": "סמנכ\"לי תפעול, מנהלי אחזקה, מנהלי דאטה סנטרס, מהנדסי מתקנים, תעשייה כבדה וקלה, פארמה, מיקרואלקטרוניקה, תחנות כוח, חוות שרתים"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "יישומי ניקוי בקרח יבש",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ניקוי לוחות חשמל ומסדרי מתח (SWITCHGEAR) תחת מתח חי" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ניקוי חדרי תקשורת ושרתים, רצפות צפות ומערכות מיזוג (CRAC)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ניקוי רכיבים אלקטרוניים עדינים (PCBs), רוטורים וטורבינות באפס שחיקה" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ניקוי ציוד מכאני כבד הרגיש למגע מים או כימיקלים" } }
+          ]
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://karber.co.il/#service-abrasive",
+        "serviceType": "ניקוי אברזיבי והכנת שטח (Shot Blasting)",
+        "name": "ניקוי אברזיבי והכנת שטח - Shot Blasting",
+        "provider": { "@id": "https://karber.co.il/#organization" },
+        "areaServed": { "@type": "Country", "name": "ישראל" },
+        "description": "הכנת שטח לצביעה וציפויים בהתזת אגרגטים. שלוש שיטות: קלאסי, מעגל סגור ללא אבק לאזורים רגישים, ורטוב למניעת התפזרות חלקיקים. מתאים גם לניקוי מיכלי כימיקלים.",
+        "category": [
+          "הכנת שטח",
+          "ניקוי לפני צביעה",
+          "מעגל סגור ללא אבק",
+          "ניקוי מיכלי כימיקלים",
+          "הסרת סימני צבע וגומי"
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://karber.co.il/#service-cleanroom",
+        "serviceType": "ניקוי חדרים נקיים ISO 7 (Cleanroom Cleaning)",
+        "name": "ניקוי וחיטוי חדרים נקיים - ISO 14644-1 Class 7",
+        "provider": { "@id": "https://karber.co.il/#organization" },
+        "areaServed": { "@type": "Country", "name": "ישראל" },
+        "description": "ניקוי וחיטוי חדרים נקיים בתקן ISO 14644-1 Class 7 לקראת מבדק. עבודה בנהלים מחמירים בהובלת בעל תואר בהנדסת חומרים, עם שואבי HEPA/ULPA, מונה חלקיקים לבקרת תוצאה, וחומרים מאושרים לחדרים נקיים. צוות מיומן בהתנהלות עם התמגנות PPE.",
+        "category": [
+          "חדרים נקיים",
+          "ISO 14644-1",
+          "ISO 7",
+          "ניקוי פארמה",
+          "ניקוי מיקרואלקטרוניקה",
+          "ניקוי מכשור רפואי",
+          "Cleanroom Validation"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://karber.co.il/#avia",
+        "name": "אביה ברקוביץ'",
+        "alternateName": "Avia Berkowitz",
+        "jobTitle": "בעל תואר בהנדסת חומרים, מייסד-שותף ומנהל הנדסה",
+        "worksFor": { "@id": "https://karber.co.il/#organization" },
+        "knowsAbout": [
+          "הנדסת חומרים",
+          "ניקוי בקרח יבש",
+          "ניקוי חוות שרתים",
+          "תקני חדרים נקיים ISO 14644-1",
+          "ASHRAE TC9.9",
+          "ANSI/ISA-71.04 - סיווג קורוזיביות",
+          "ANSI/ESD S20.20 - בקרת ESD",
+          "כתיבת פרוטוקולי ניקוי הנדסיים",
+          "הקמת והסמכת צוותי ניקוי לחדרים נקיים"
+        ],
+        "email": "avia@karber.co.il"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://karber.co.il/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "האם ניתן לבצע ניקוי תחת פעילות מלאה של המערכת, ללא השבתה?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "כן. ניקוי בקרח יבש (CO₂) הוא טכנולוגיה נטולת מוליכות ולחות, המאפשרת ניקוי של ארונות חשמל, מסדרי מתח (SWITCHGEAR), חדרי תקשורת, ציוד שרתים ומערכות פעילות תחת מתח חי וללא צורך בהשבתה. השיטה מבוצעת בפרוטוקול מחמיר עם בקרת ESD בהתאם לתקן ANSI/ESD S20.20."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "מה ההבדל בין ניקוי הנדסי לניקוי תעשייתי רגיל?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ניקוי הנדסי הוא התערבות מתוכננת ע\"י בעל תואר בהנדסת חומרים: אבחון מקדים, התאמת טכנולוגיה לסביבה, פרוטוקול מחמיר, ובקרת תוצאה מדידה (לפני ואחרי). ניקוי תעשייתי רגיל הוא ביצוע מבוסס-ניסיון של מפעיל, ללא תיעוד הנדסי ובקרה מדידה. בסביבות קריטיות כגון דאטה סנטרס, חדרים נקיים, פארמה ומיקרואלקטרוניקה - ניקוי לא-מבוקר עלול להזיק יותר מהזיהום עצמו."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "באילו תקנים בינלאומיים עומדים שירותי הניקוי של קרבר?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "שירותי הניקוי והבקרה של Karber מתוכננים ומבוצעים במטרה להביא את מתקן הלקוח לעמידה ביעדי התקינה המחמירים ביותר בתעשייה: יישור קו עם תקן ISO 14644-1:2015 (התאמה ליעד Class 8 לדאטה סנטרס) וקווי ההנחיה של ASHRAE TC9.9, אפיון סביבתי ופעולה ברוח תקן ANSI/ISA-71.04-2013 (לשמירה על סביבת G1 Mild), ונוהלי עבודה הכפופים לעקרונות הפריקה האלקטרוסטטית של ANSI/ESD S20.20-2021. כל פרויקט בליווי בעל תואר בהנדסת חומרים ובתיעוד מלא."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "האם ניתן לעבוד גם בחללים מוקפים ובעבודה בגובה?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "כן. צוות קרבר מוסמך ובעל תעודות לעבודה בגובה ולעבודה בחללים מוקפים. אנו מבצעים ניקוי במיכלים, צנרות, תעלות תעשייתיות, קירות, קורות ומבנים גבוהים, בהתאם לכל תקני הבטיחות הנדרשים."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "מהן הסביבות הקריטיות בהן אתם פועלים?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "אנו מתמחים בסביבות הדורשות רציפות תפעולית מלאה ורגישות גבוהה: חוות שרתים ומערכות תקשורת, חדרי תקשורת ומסדרי מתח, חדרים נקיים בתעשיות פארמה ומיקרואלקטרוניקה, תחנות כוח, תעשיית מכשור רפואי, ומפעלי תעשייה כבדה וקלה."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://karber.co.il/#website",
+        "url": "https://karber.co.il",
+        "name": "Karber - קרבר",
+        "description": "ניקוי תעשייתי בפיקוח הנדסי - מעטפת שירות מלאה לתעשייה הכבדה והקלה",
+        "publisher": { "@id": "https://karber.co.il/#organization" },
+        "inLanguage": "he-IL"
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body class="bg-white text-[#1A1A1A] antialiased">
@@ -224,10 +573,11 @@
     <!-- Desktop nav -->
     <nav aria-label="ניווט ראשי" class="hidden md:flex items-center gap-7">
       <a href="#about"    class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">אודות</a>
-      <a href="#services" class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">שירותים</a>
-      <a href="#results"  class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">תוצאות</a>
+      <a href="#services" class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">טכנולוגיות</a>
+      <a href="#results"  class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">גלריה</a>
       <a href="#why"      class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">למה KARBER</a>
       <a href="#process"  class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">תהליך</a>
+      <a href="#faq"      class="text-sm font-medium text-[#666666] hover:text-[#1A1A1A] transition-colors">שאלות נפוצות</a>
       <a href="#contact"
          class="bg-[#FFCA1E] text-[#1A1A1A] text-sm font-bold px-5 py-2 rounded-[4px]
                 hover:bg-[#f0bb00] hover:scale-[1.02] transition-all
@@ -254,10 +604,11 @@
        class="md:hidden border-t border-[#E5E5E5] bg-white">
     <div class="px-4 py-5 flex flex-col gap-2">
       <a href="#about"    class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">אודות</a>
-      <a href="#services" class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">שירותים</a>
-      <a href="#results"  class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">תוצאות</a>
+      <a href="#services" class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">טכנולוגיות</a>
+      <a href="#results"  class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">גלריה</a>
       <a href="#why"      class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">למה KARBER</a>
       <a href="#process"  class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">תהליך</a>
+      <a href="#faq"      class="mob-link py-2.5 px-3 text-sm font-medium text-[#666666] rounded-[4px] hover:bg-[#FAFAFA]">שאלות נפוצות</a>
       <div class="border-t border-[#E5E5E5] mt-2 pt-4 flex flex-col gap-3">
         <a href="tel:0524778604"
            aria-label="התקשר עכשיו: 052-477-8604"
@@ -287,7 +638,7 @@
 
   <!-- BG image + overlay -->
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img src="images/3.jpeg" alt=""
+    <img src="images/hero-industrial.jpg" alt=""
          class="w-full h-full object-cover object-center" loading="eager" fetchpriority="high">
     <div class="absolute inset-0" style="background:rgba(26,26,26,0.65);"></div>
   </div>
@@ -320,7 +671,7 @@
                 px-8 py-4 rounded-[4px] text-center
                 hover:bg-white/10 transition-all
                 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2">
-        השירותים שלנו
+        הטכנולוגיות שלנו
       </a>
     </div>
 
@@ -395,173 +746,335 @@
 
 
 <!-- ════════════════════════════
-     §3 SERVICES
+     §3 SERVICES (Technologies + Accordion)
 ════════════════════════════ -->
 <section id="services" class="py-24 bg-[#FAFAFA]" aria-labelledby="services-heading">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <div class="text-center mb-14 fade-up">
-      <h2 id="services-heading" class="text-3xl sm:text-4xl font-black text-[#1A1A1A] mb-3">השירותים שלנו</h2>
-      <p class="text-[#666666] text-lg">טכנולוגיות ניקוי ייעודיות לכל אתגר תעשייתי</p>
+      <h2 id="services-heading" class="text-3xl sm:text-4xl font-black text-[#1A1A1A] mb-3">הטכנולוגיות שלנו</h2>
+      <p class="text-[#666666] text-lg">מניפת טכנולוגיות ניקוי ייעודיות לכל אתגר תעשייתי</p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-      <!-- Card 1: Dry Ice -->
-      <article class="card-wrap fade-up delay-1 bg-white border border-[#E5E5E5] rounded-[4px]
-                      overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-        <div class="overflow-hidden aspect-video">
-          <img src="images/5.jpeg" alt="ניקוי בקרח יבש - ציוד תעשייתי לפני ואחרי הטיפול"
+      <!-- ░░ Card 1: Dry Ice ░░ -->
+      <article class="fade-up delay-1 bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden flex flex-col">
+        <div class="card-wrap overflow-hidden aspect-video">
+          <img src="images/dryice-macro.jpg" alt="סילון פתיתי קרח יבש בפעולה על רכיב תעשייתי מדויק"
                class="card-img w-full h-full object-cover">
         </div>
-        <div class="p-5 flex flex-col flex-1">
+        <div class="p-6 flex flex-col flex-1">
           <div class="flex items-center gap-3 mb-3">
-            <div class="bg-[#FFCA1E]/15 p-2 rounded-[4px] flex-shrink-0" aria-hidden="true">
-              <i data-lucide="snowflake" class="w-5 h-5 text-[#1A1A1A]"></i>
+            <div class="bg-[#FFCA1E]/15 p-2.5 rounded-[4px] flex-shrink-0" aria-hidden="true">
+              <i data-lucide="snowflake" class="w-6 h-6 text-[#1A1A1A]"></i>
             </div>
-            <h3 class="font-bold text-[#1A1A1A] text-sm leading-snug">ניקוי בקרח יבש (CO₂)</h3>
+            <h3 class="font-black text-[#1A1A1A] text-lg leading-snug">ניקוי בקרח יבש (CO₂)</h3>
           </div>
-          <p class="text-[#666666] text-sm leading-relaxed mb-5 flex-1">
-            טכנולוגיה מתקדמת לניקוי ציוד רגיש, ארונות חשמל תחת מתח חי, וחוות שרתים.
-            ללא מים, ללא כימיקלים, ללא הולכת חשמל.
+          <p class="text-[#666666] text-sm leading-relaxed mb-4 flex-1">
+            ניקוי בפתיתי קרח יבש (CO₂ מוצק) — ללא מים, ללא כימיקלים וללא הולכת חשמל.
+            אידיאלי לציוד רגיש, לעבודה תחת מתח חי, לרכיבים בחדר נקי ועוד.
           </p>
-          <a href="#contact"
-             class="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A1A1A]
-                    hover:text-[#FFCA1E] transition-colors group">
-            קרא עוד
-            <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
-          </a>
+
+          <button type="button" class="svc-toggle inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A]
+                         hover:text-[#FFCA1E] transition-colors self-start"
+                  aria-expanded="false" aria-controls="panel-dryice">
+            <span class="svc-label">קרא עוד</span>
+            <i data-lucide="chevron-down" class="svc-chevron w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <div id="panel-dryice" class="svc-panel" role="region" aria-label="פירוט ניקוי בקרח יבש">
+            <div class="pt-4 mt-4 border-t border-[#E5E5E5] space-y-4">
+              <p class="text-[#666666] text-sm leading-relaxed">
+                טכנולוגיית ניקוי מיוחדת המאיצה פתיתי קרח יבש במהירות אל המשטח. הפתיתים פוגעים
+                בטמפ' של 78.5°C-, הלכלוך מתכווץ, נסדק, והקרח מתאדה מיידית ומנתק אותו (קופץ ממצב מוצק
+                לגז ללא שלב נוזלי — סובלימציה) — בלי שאריות ובלי פגיעה במשטח המנוקה. ברשותנו מכונה
+                מתקדמת מתוצרת Cold Jet, היצרן המוביל בעולם בתחום הקרח יבש.
+              </p>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span><strong class="font-bold">ניקוי תחת מתח חי</strong> — ארונות חשמל, לוחות פיקוד ומסדרי מתח (SWITCHGEAR) ללא השבתה</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span><strong class="font-bold">דאטה סנטרס</strong> — ניקוי חדרי תקשורת, רצפות צפות ומערכות מיזוג (CRAC)</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span><strong class="font-bold">ציוד עדין</strong> — רכיבים (PCBs), רוטורים וטורבינות באפס שחיקה</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span><strong class="font-bold">ציוד מכאני כבד</strong> — ניקוי רכיבים רגישים למגע מים או כימיקלים</span>
+                </li>
+              </ul>
+              <p class="text-[#1A1A1A] text-sm font-medium bg-[#FFCA1E]/10 rounded-[4px] px-4 py-3">
+                מהנדס משלנו יאפיין את האפליקציה הצריכה ניקוי ויסביר על יתרונות הטכנולוגיה.
+              </p>
+              <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A] hover:text-[#FFCA1E] transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                דברו עם מהנדס
+              </a>
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Card 2: Electrical panels -->
-      <article class="card-wrap fade-up delay-2 bg-white border border-[#E5E5E5] rounded-[4px]
-                      overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-        <div class="overflow-hidden aspect-video">
-          <img src="images/17.jpeg" alt="ניקוי לוחות חשמל תחת מתח - ארון חשמל תעשייתי"
+      <!-- ░░ Card 3: Abrasive ░░ -->
+      <article class="fade-up delay-2 bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden flex flex-col">
+        <div class="card-wrap overflow-hidden aspect-video">
+          <img src="images/abrasive-1.jpg" alt="ניקוי אברזיבי והכנת שטח - Shot Blasting לפני צביעה"
                class="card-img w-full h-full object-cover">
         </div>
-        <div class="p-5 flex flex-col flex-1">
+        <div class="p-6 flex flex-col flex-1">
           <div class="flex items-center gap-3 mb-3">
-            <div class="bg-[#FFCA1E]/15 p-2 rounded-[4px] flex-shrink-0" aria-hidden="true">
-              <i data-lucide="zap" class="w-5 h-5 text-[#1A1A1A]"></i>
+            <div class="bg-[#FFCA1E]/15 p-2.5 rounded-[4px] flex-shrink-0" aria-hidden="true">
+              <i data-lucide="layers" class="w-6 h-6 text-[#1A1A1A]"></i>
             </div>
-            <h3 class="font-bold text-[#1A1A1A] text-sm leading-snug">ניקוי לוחות חשמל תחת מתח</h3>
+            <h3 class="font-black text-[#1A1A1A] text-lg leading-snug">ניקוי אברזיבי והכנת שטח</h3>
           </div>
-          <p class="text-[#666666] text-sm leading-relaxed mb-5 flex-1">
-            טיפול בארונות חשמל, לוחות פיקוד ומסדרי מתח ללא צורך בהשבתת המערכת,
-            באמצעות טכנולוגיית ניקוי בקרח יבש.
+          <p class="text-[#666666] text-sm leading-relaxed mb-4 flex-1">
+            הכנת שטח לצביעה וציפויים בהתזת אגרגטים. באפשרותנו לבצע ניקוי במעגל סגור ללא אבק,
+            או ניקוי רטוב לאזורים רגישים בהם לא רוצים שהחלקיקים יתפזרו לסביבה.
           </p>
-          <a href="#contact"
-             class="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A1A1A]
-                    hover:text-[#FFCA1E] transition-colors group">
-            קרא עוד
-            <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
-          </a>
+
+          <button type="button" class="svc-toggle inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A]
+                         hover:text-[#FFCA1E] transition-colors self-start"
+                  aria-expanded="false" aria-controls="panel-abrasive">
+            <span class="svc-label">קרא עוד</span>
+            <i data-lucide="chevron-down" class="svc-chevron w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <div id="panel-abrasive" class="svc-panel" role="region" aria-label="פירוט ניקוי אברזיבי">
+            <div class="pt-4 mt-4 border-t border-[#E5E5E5] space-y-4">
+              <p class="text-[#666666] text-sm leading-relaxed">
+                התזת אגרגטים במהירות גבוהה מסירה ציפויים ויוצרת חספוס מבוקר המכין את המשטח
+                לצביעה. ברשותנו שלוש שיטות — קלאסי, ללא אבק במעגל סגור, ורטוב.
+              </p>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>הכנת שטח לצביעה ואיטום</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>מעגל סגור ללא אבק — לאזורים רגישים ומאוכלסים</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>ניקוי מיכלי כימיקלים (כולל שאיבת החלקיקים)</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>הסרת סימני צבע וגומי מרצפות תעשייתיות</span>
+                </li>
+              </ul>
+              <p class="text-[#1A1A1A] text-sm font-medium bg-[#FFCA1E]/10 rounded-[4px] px-4 py-3">
+                מהנדס משלנו יאפיין את האפליקציה הצריכה ניקוי ויסביר על יתרונות הטכנולוגיה.
+              </p>
+              <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A] hover:text-[#FFCA1E] transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                דברו עם מהנדס
+              </a>
+            </div>
+          </div>
         </div>
       </article>
 
-      <!-- Card 3: Ultra-high pressure water -->
-      <article class="card-wrap fade-up delay-3 bg-white border border-[#E5E5E5] rounded-[4px]
-                      overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-        <div class="overflow-hidden aspect-video">
-          <img src="images/30.jpeg" alt="ניקוי בלחץ מים אולטרה גבוה - צנרת ומיכלים תעשייתיים"
+      <!-- ░░ Card 4: Cleanroom ISO 7 ░░ -->
+      <article class="fade-up delay-3 bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden flex flex-col">
+        <div class="card-wrap overflow-hidden aspect-video">
+          <img src="images/46.jpeg" alt="ניקוי חדרים נקיים ISO 7 - פארמה ומיקרואלקטרוניקה"
                class="card-img w-full h-full object-cover">
         </div>
-        <div class="p-5 flex flex-col flex-1">
+        <div class="p-6 flex flex-col flex-1">
           <div class="flex items-center gap-3 mb-3">
-            <div class="bg-[#FFCA1E]/15 p-2 rounded-[4px] flex-shrink-0" aria-hidden="true">
-              <i data-lucide="droplets" class="w-5 h-5 text-[#1A1A1A]"></i>
+            <div class="bg-[#FFCA1E]/15 p-2.5 rounded-[4px] flex-shrink-0" aria-hidden="true">
+              <i data-lucide="shield-check" class="w-6 h-6 text-[#1A1A1A]"></i>
             </div>
-            <h3 class="font-bold text-[#1A1A1A] text-sm leading-snug">ניקוי בלחץ מים אולטרה גבוה</h3>
+            <h3 class="font-black text-[#1A1A1A] text-lg leading-snug">חדרים נקיים ISO 7</h3>
           </div>
-          <p class="text-[#666666] text-sm leading-relaxed mb-5 flex-1">
-            עבודה בלחצים של 500–3000 בר. הסרת צבע, חלודה וציפויים.
-            ניקוי מחליפי חום, צנרת ומיכלים תעשייתיים.
+          <p class="text-[#666666] text-sm leading-relaxed mb-4 flex-1">
+            ניקוי וחיטוי לקראת מבדק, בפרוטוקול מחמיר. למיקרואלקטרוניקה, פארמה ומכשור רפואי.
           </p>
-          <a href="#contact"
-             class="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A1A1A]
-                    hover:text-[#FFCA1E] transition-colors group">
-            קרא עוד
-            <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
 
-      <!-- Card 4: Abrasive -->
-      <article class="card-wrap fade-up delay-4 bg-white border border-[#E5E5E5] rounded-[4px]
-                      overflow-hidden hover:shadow-md transition-shadow flex flex-col">
-        <div class="overflow-hidden aspect-video">
-          <img src="images/20.jpeg" alt="ניקוי אברזיבי והכנת שטח - Shot Blasting לפני צביעה"
-               class="card-img w-full h-full object-cover">
-        </div>
-        <div class="p-5 flex flex-col flex-1">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="bg-[#FFCA1E]/15 p-2 rounded-[4px] flex-shrink-0" aria-hidden="true">
-              <i data-lucide="layers" class="w-5 h-5 text-[#1A1A1A]"></i>
+          <button type="button" class="svc-toggle inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A]
+                         hover:text-[#FFCA1E] transition-colors self-start"
+                  aria-expanded="false" aria-controls="panel-cleanroom">
+            <span class="svc-label">קרא עוד</span>
+            <i data-lucide="chevron-down" class="svc-chevron w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <div id="panel-cleanroom" class="svc-panel" role="region" aria-label="פירוט חדרים נקיים">
+            <div class="pt-4 mt-4 border-t border-[#E5E5E5] space-y-4">
+              <p class="text-[#666666] text-sm leading-relaxed">
+                התערבות בסביבה מבוקרת לקראת מבדק, בהובלת בעל תואר בהנדסת חומרים ובכוח אדם מיומן בהתנהלות
+                בחדר נקי (כולל התמגנות PPE). העבודה מבוצעת בנהלים מחמירים עם בקרת תוצאה מדידה.
+              </p>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>שואבי HEPA/ULPA ומונה חלקיקים לבקרת תוצאה</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>חומרים מאושרים לשימוש בחדרים נקיים</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>ניקוי משטחי עבודה, קירות ותקרות</span>
+                </li>
+                <li class="flex items-start gap-2.5 text-sm text-[#1A1A1A]">
+                  <i data-lucide="check" class="w-4 h-4 text-[#FFCA1E] flex-shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <span>צוות מוכשר בנהלי חדר נקי, בהובלה הנדסית</span>
+                </li>
+              </ul>
+              <p class="text-[#1A1A1A] text-sm font-medium bg-[#FFCA1E]/10 rounded-[4px] px-4 py-3">
+                מהנדס משלנו יאפיין את האפליקציה הצריכה ניקוי ויסביר על יתרונות הטכנולוגיה.
+              </p>
+              <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#1A1A1A] hover:text-[#FFCA1E] transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+                דברו עם מהנדס
+              </a>
             </div>
-            <h3 class="font-bold text-[#1A1A1A] text-sm leading-snug">ניקוי אברזיבי והכנת שטח</h3>
           </div>
-          <p class="text-[#666666] text-sm leading-relaxed mb-5 flex-1">
-            טכנולוגיית Shot Blasting והתזת אגרגטים. הכנת משטחים לצביעה.
-            ניקוי אברזיבי ללא אבק במעגל סגור.
-          </p>
-          <a href="#contact"
-             class="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A1A1A]
-                    hover:text-[#FFCA1E] transition-colors group">
-            קרא עוד
-            <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
-          </a>
         </div>
       </article>
 
     </div>
+
+    <!-- ░░ Banner: Confined spaces and Heights ░░ -->
+    <div class="fade-up mt-6 bg-[#1A1A1A] rounded-[4px] p-7 sm:p-9">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-start">
+        <div class="md:col-span-3 mb-1">
+          <h3 class="text-white font-black text-xl sm:text-2xl">עבודה בחללים מוקפים ובגובה</h3>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="bg-[#FFCA1E]/15 p-2 rounded-[4px] flex-shrink-0" aria-hidden="true">
+            <i data-lucide="box" class="w-5 h-5 text-[#FFCA1E]"></i>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm mb-1">חללים מוקפים</div>
+            <div class="text-white/70 text-sm">מיכלים, צנרות ותעלות תעשייתיות</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="bg-[#FFCA1E]/15 p-2 rounded-[4px] flex-shrink-0" aria-hidden="true">
+            <i data-lucide="move-up" class="w-5 h-5 text-[#FFCA1E]"></i>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm mb-1">עבודה בגובה</div>
+            <div class="text-white/70 text-sm">קירות, קורות ומבנים גבוהים</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="bg-[#FFCA1E]/15 p-2 rounded-[4px] flex-shrink-0" aria-hidden="true">
+            <i data-lucide="badge-check" class="w-5 h-5 text-[#FFCA1E]"></i>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm mb-1">צוות מוסמך</div>
+            <div class="text-white/70 text-sm">בעלי תעודות לעבודה בגובה ובחלל מוקף</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 
 <!-- ════════════════════════════
-     §4 BEFORE / AFTER
+     §4 GALLERY (with lightbox)
 ════════════════════════════ -->
 <section id="results" class="py-24 bg-white" aria-labelledby="results-heading">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="text-center mb-14 fade-up">
-      <h2 id="results-heading" class="text-3xl sm:text-4xl font-black text-[#1A1A1A]">פרויקטים נבחרים מהשטח</h2>
+    <div class="text-center mb-12 fade-up">
+      <h2 id="results-heading" class="text-3xl sm:text-4xl font-black text-[#1A1A1A] mb-3">פרויקטים נבחרים מהשטח</h2>
+      <p class="text-[#666666] text-lg">תוצאות מוכחות לאורך כל מניפת הטכנולוגיות</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+    <!-- Category filter -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 fade-up">
+      <button class="gal-filter px-4 py-2 text-sm font-medium rounded-[4px] border border-[#1A1A1A] bg-[#1A1A1A] text-white transition-all" data-filter="all">הכל</button>
+      <button class="gal-filter px-4 py-2 text-sm font-medium rounded-[4px] border border-[#E5E5E5] bg-white text-[#666666] hover:border-[#FFCA1E] transition-all" data-filter="dryice">קרח יבש</button>
+      <button class="gal-filter px-4 py-2 text-sm font-medium rounded-[4px] border border-[#E5E5E5] bg-white text-[#666666] hover:border-[#FFCA1E] transition-all" data-filter="abrasive">אברזיבי</button>
+      <button class="gal-filter px-4 py-2 text-sm font-medium rounded-[4px] border border-[#E5E5E5] bg-white text-[#666666] hover:border-[#FFCA1E] transition-all" data-filter="cleanroom">חדרים נקיים</button>
+      <button class="gal-filter px-4 py-2 text-sm font-medium rounded-[4px] border border-[#E5E5E5] bg-white text-[#666666] hover:border-[#FFCA1E] transition-all" data-filter="results">לפני / אחרי</button>
+    </div>
 
-      <div class="fade-up delay-1">
-        <div class="overflow-hidden rounded-[4px] border border-[#E5E5E5]">
-          <img src="images/39.jpeg"
-               alt="לפני ואחרי: ניקוי רכיבי ציוד תעשייתי"
-               class="w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-300">
-        </div>
-        <p class="mt-4 text-center text-sm text-[#666666] font-medium">ניקוי רכיבי ציוד תעשייתי</p>
+    <!-- Gallery grid -->
+    <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+      <!-- Dry Ice -->
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="dryice" data-src="images/dryice-macro.jpg" data-caption="סילון פתיתי קרח יבש על רכיב מדויק">
+        <img src="images/dryice-macro.jpg" alt="תקריב: סילון פתיתי קרח יבש על רכיב תעשייתי מדויק" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="dryice" data-src="images/dryice-panel.jpg" data-caption="ניקוי לוח פיקוד בקרח יבש">
+        <img src="images/dryice-panel.jpg" alt="ניקוי לוח פיקוד וחיווט בקרח יבש" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="dryice" data-src="images/dryice-food.jpg" data-caption="ניקוי קו ייצור מזון בקרח יבש">
+        <img src="images/dryice-food.jpg" alt="ניקוי קו ייצור בתעשיית המזון בקרח יבש - ללא מים וכימיקלים" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="dryice" data-src="images/dryice-action.jpg" data-caption="ניקוי ציוד תעשייתי בקרח יבש">
+        <img src="images/dryice-action.jpg" alt="עובד מנקה ציוד תעשייתי בקרח יבש" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="dryice" data-src="images/17.jpeg" data-caption="ניקוי לוח חשמל תחת מתח">
+        <img src="images/17.jpeg" alt="ניקוי לוח חשמל תחת מתח בקרח יבש" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="dryice" data-src="images/18.jpeg" data-caption="ניקוי מסדר מתח">
+        <img src="images/18.jpeg" alt="ניקוי מסדר מתח בקרח יבש" class="w-full aspect-square object-cover" loading="lazy">
       </div>
 
-      <div class="fade-up delay-2">
-        <div class="overflow-hidden rounded-[4px] border border-[#E5E5E5]">
-          <img src="images/41.jpeg"
-               alt="לפני ואחרי: ניקוי משטחים תעשייתיים"
-               class="w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-300">
-        </div>
-        <p class="mt-4 text-center text-sm text-[#666666] font-medium">ניקוי משטחים תעשייתיים</p>
+      <!-- Abrasive -->
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="abrasive" data-src="images/abrasive-1.jpg" data-caption="הכנת שטח אברזיבית">
+        <img src="images/abrasive-1.jpg" alt="הכנת שטח בניקוי אברזיבי" class="w-full aspect-square object-cover" loading="lazy">
       </div>
 
-      <div class="fade-up delay-3">
-        <div class="overflow-hidden rounded-[4px] border border-[#E5E5E5]">
-          <img src="images/43.jpeg"
-               alt="לפני ואחרי: ניקוי תשתיות במפעל"
-               class="w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-300">
-        </div>
-        <p class="mt-4 text-center text-sm text-[#666666] font-medium">ניקוי תשתיות במפעל</p>
+      <!-- Cleanroom ISO 7 -->
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="cleanroom" data-src="images/46.jpeg" data-caption="ניקוי חדר נקי ISO 7">
+        <img src="images/46.jpeg" alt="ניקוי חדר נקי ISO 7 - פארמה ומיקרואלקטרוניקה" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="cleanroom" data-src="images/51.jpeg" data-caption="ניקוי חדר נקי ISO 7">
+        <img src="images/51.jpeg" alt="ניקוי וחיטוי חדר נקי לקראת מבדק" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="cleanroom" data-src="images/48.jpeg" data-caption="עבודה בסביבה מבוקרת">
+        <img src="images/48.jpeg" alt="עבודת ניקוי בסביבה מבוקרת - חדר נקי" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="cleanroom" data-src="images/49.jpeg" data-caption="חדר נקי - מיקרואלקטרוניקה ופארמה">
+        <img src="images/49.jpeg" alt="ניקוי חדר נקי למיקרואלקטרוניקה ופארמה" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+
+      <!-- Before / After results -->
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="results" data-src="images/ba-surface.jpg" data-caption="לפני / אחרי — הסרת משקעים בקרח יבש">
+        <img src="images/ba-surface.jpg" alt="לפני ואחרי: משטח מפוחם עם רצועה נקייה במעבר סילון הקרח היבש" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="results" data-src="images/ba-stator.jpg" data-caption="לפני / אחרי — ניקוי סלילי גנרטור">
+        <img src="images/ba-stator.jpg" alt="לפני ואחרי: ניקוי סלילי גנרטור בקרח יבש - אזור נקי מול מלוכלך" class="w-full aspect-square object-cover" loading="lazy">
+      </div>
+      <div class="gal-item fade-up rounded-[4px] border border-[#E5E5E5] overflow-hidden" data-cat="results" data-src="images/ba-mold.jpg" data-caption="ניקוי תבנית תעשייתית בקרח יבש">
+        <img src="images/ba-mold.jpg" alt="ניקוי תבנית תעשייתית חלודה בקרח יבש" class="w-full aspect-square object-cover" loading="lazy">
       </div>
 
     </div>
   </div>
 </section>
+
+
+<!-- Lightbox -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת תמונה מוגדלת">
+  <button id="lightbox-close" aria-label="סגור תצוגה">
+    <i data-lucide="x" class="w-6 h-6" aria-hidden="true"></i>
+  </button>
+  <button id="lb-prev" class="lb-nav" aria-label="תמונה קודמת">
+    <i data-lucide="chevron-right" class="w-6 h-6" aria-hidden="true"></i>
+  </button>
+  <img id="lightbox-img" src="" alt="">
+  <button id="lb-next" class="lb-nav" aria-label="תמונה הבאה">
+    <i data-lucide="chevron-left" class="w-6 h-6" aria-hidden="true"></i>
+  </button>
+</div>
 
 
 <!-- ════════════════════════════
@@ -586,7 +1099,7 @@
         </div>
         <h3 class="text-white font-bold text-lg mb-3">פיקוח הנדסי</h3>
         <p class="text-white/85 text-sm leading-relaxed">
-          כל פרויקט בליווי מהנדס חומרים, מאבחון ראשוני ועד ביצוע ובקרה.
+          כל פרויקט בליווי בעל תואר בהנדסת חומרים, מאבחון ראשוני ועד ביצוע ובקרה.
         </p>
       </div>
 
@@ -691,6 +1204,118 @@
 
 
 <!-- ════════════════════════════
+     §6.5 FAQ
+════════════════════════════ -->
+<section id="faq" class="py-24 bg-white" aria-labelledby="faq-heading">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12 fade-up">
+      <h2 id="faq-heading" class="text-3xl sm:text-4xl font-black text-[#1A1A1A] mb-3">שאלות נפוצות</h2>
+      <p class="text-[#666666] text-lg">תשובות לשאלות שמנהלי תפעול ואחזקה שואלים אותנו</p>
+    </div>
+
+    <div class="space-y-3">
+
+      <!-- Q1 -->
+      <div class="fade-up bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 text-right hover:bg-[#FAFAFA] transition-colors"
+                aria-expanded="false" aria-controls="faq-1">
+          <h3 class="font-bold text-[#1A1A1A] text-base sm:text-lg flex-1">
+            האם ניתן לבצע ניקוי תחת פעילות מלאה של המערכת, ללא השבתה?
+          </h3>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#FFCA1E] flex-shrink-0" aria-hidden="true"></i>
+        </button>
+        <div id="faq-1" class="faq-panel">
+          <div class="px-5 pb-5 text-[#666666] text-sm sm:text-base leading-relaxed border-t border-[#E5E5E5] pt-4">
+            כן. ניקוי בקרח יבש (CO₂) הוא טכנולוגיה נטולת מוליכות ולחות, המאפשרת ניקוי של ארונות חשמל,
+            מסדרי מתח (SWITCHGEAR), חדרי תקשורת, ציוד שרתים ומערכות פעילות תחת מתח חי וללא צורך
+            בהשבתה. השיטה מבוצעת בפרוטוקול מחמיר עם בקרת ESD בהתאם לתקן ANSI/ESD S20.20.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="fade-up bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 text-right hover:bg-[#FAFAFA] transition-colors"
+                aria-expanded="false" aria-controls="faq-2">
+          <h3 class="font-bold text-[#1A1A1A] text-base sm:text-lg flex-1">
+            מה ההבדל בין ניקוי הנדסי לניקוי תעשייתי רגיל?
+          </h3>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#FFCA1E] flex-shrink-0" aria-hidden="true"></i>
+        </button>
+        <div id="faq-2" class="faq-panel">
+          <div class="px-5 pb-5 text-[#666666] text-sm sm:text-base leading-relaxed border-t border-[#E5E5E5] pt-4">
+            ניקוי הנדסי הוא התערבות מתוכננת ע"י בעל תואר בהנדסת חומרים: אבחון מקדים, התאמת טכנולוגיה לסביבה,
+            פרוטוקול מחמיר, ובקרת תוצאה מדידה (לפני ואחרי). ניקוי תעשייתי רגיל הוא ביצוע מבוסס-ניסיון של
+            מפעיל, ללא תיעוד הנדסי ובקרה מדידה. בסביבות קריטיות - ניקוי לא-מבוקר עלול להזיק יותר מהזיהום עצמו.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="fade-up bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 text-right hover:bg-[#FAFAFA] transition-colors"
+                aria-expanded="false" aria-controls="faq-3">
+          <h3 class="font-bold text-[#1A1A1A] text-base sm:text-lg flex-1">
+            באילו תקנים בינלאומיים עומדים שירותי הניקוי של Karber?
+          </h3>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#FFCA1E] flex-shrink-0" aria-hidden="true"></i>
+        </button>
+        <div id="faq-3" class="faq-panel">
+          <div class="px-5 pb-5 text-[#666666] text-sm sm:text-base leading-relaxed border-t border-[#E5E5E5] pt-4">
+            שירותי הניקוי והבקרה של Karber מתוכננים ומבוצעים במטרה להביא את מתקן הלקוח לעמידה ביעדי
+            התקינה המחמירים ביותר בתעשייה:
+            <ul class="list-disc list-inside space-y-1.5 mt-3 pr-2">
+              <li><strong class="font-medium text-[#1A1A1A]">יעדי ניקיון ובקרת חלקיקים:</strong> יישור קו עם תקן ISO 14644-1:2015 (התאמה ליעד Class 8 לדאטה סנטרס) וקווי ההנחיה של ASHRAE TC9.9.</li>
+              <li><strong class="font-medium text-[#1A1A1A]">בקרת זיהום גזי וקורוזיה:</strong> אפיון סביבתי ופעולה ברוח תקן ANSI/ISA-71.04-2013 (לשמירה על סביבת G1 Mild).</li>
+              <li><strong class="font-medium text-[#1A1A1A]">בטיחות ציוד (ESD):</strong> נוהלי עבודה וציוד צוות הכפופים לעקרונות הפריקה האלקטרוסטטית של ANSI/ESD S20.20-2021.</li>
+            </ul>
+            <p class="mt-3">כל פרויקט בליווי בעל תואר בהנדסת חומרים ובתיעוד מלא.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="fade-up bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 text-right hover:bg-[#FAFAFA] transition-colors"
+                aria-expanded="false" aria-controls="faq-4">
+          <h3 class="font-bold text-[#1A1A1A] text-base sm:text-lg flex-1">
+            האם ניתן לעבוד גם בחללים מוקפים ובעבודה בגובה?
+          </h3>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#FFCA1E] flex-shrink-0" aria-hidden="true"></i>
+        </button>
+        <div id="faq-4" class="faq-panel">
+          <div class="px-5 pb-5 text-[#666666] text-sm sm:text-base leading-relaxed border-t border-[#E5E5E5] pt-4">
+            כן. צוות Karber מוסמך ובעל תעודות לעבודה בגובה ולעבודה בחללים מוקפים. אנו מבצעים ניקוי
+            במיכלים, צנרות, תעלות תעשייתיות, קירות, קורות ומבנים גבוהים, בהתאם לכל תקני הבטיחות הנדרשים.
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="fade-up bg-white border border-[#E5E5E5] rounded-[4px] overflow-hidden">
+        <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 text-right hover:bg-[#FAFAFA] transition-colors"
+                aria-expanded="false" aria-controls="faq-5">
+          <h3 class="font-bold text-[#1A1A1A] text-base sm:text-lg flex-1">
+            מהן הסביבות הקריטיות בהן אתם פועלים?
+          </h3>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#FFCA1E] flex-shrink-0" aria-hidden="true"></i>
+        </button>
+        <div id="faq-5" class="faq-panel">
+          <div class="px-5 pb-5 text-[#666666] text-sm sm:text-base leading-relaxed border-t border-[#E5E5E5] pt-4">
+            אנו מתמחים בסביבות הדורשות רציפות תפעולית מלאה ורגישות גבוהה: חוות שרתים ומערכות
+            תקשורת, חדרי תקשורת ומסדרי מתח, חדרים נקיים בתעשיות פארמה ומיקרואלקטרוניקה, תחנות כוח,
+            תעשיית מכשור רפואי, ומפעלי תעשייה כבדה וקלה.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════
      §7 CONTACT
 ════════════════════════════ -->
 <section id="contact" class="py-24 bg-[#FAFAFA]" aria-labelledby="contact-heading">
@@ -707,29 +1332,33 @@
 
       <!-- Form -->
       <div class="fade-up bg-white border border-[#E5E5E5] rounded-[4px] p-7 sm:p-9">
-        <form action="mailto:info@karber.co.il" method="POST" enctype="text/plain" novalidate>
+        <form id="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hidden" aria-hidden="true">
+            <label>אל תמלאו שדה זה: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
             <div>
               <label for="f-name" class="block text-sm font-medium text-[#1A1A1A] mb-2">
                 שם מלא <span class="text-red-500" aria-hidden="true">*</span>
               </label>
-              <input type="text" id="f-name" name="שם מלא"
+              <input type="text" id="f-name" name="name"
                      required aria-required="true"
                      placeholder="ישראל ישראלי"
                      class="w-full border border-[#E5E5E5] rounded-[4px]
-                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#AAAAAA]
+                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#767676]
                             transition-colors">
             </div>
             <div>
               <label for="f-company" class="block text-sm font-medium text-[#1A1A1A] mb-2">
                 שם החברה <span class="text-red-500" aria-hidden="true">*</span>
               </label>
-              <input type="text" id="f-company" name="שם החברה"
+              <input type="text" id="f-company" name="company"
                      required aria-required="true"
                      placeholder="שם החברה שלכם"
                      class="w-full border border-[#E5E5E5] rounded-[4px]
-                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#AAAAAA]
+                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#767676]
                             transition-colors">
             </div>
           </div>
@@ -739,33 +1368,37 @@
               <label for="f-phone" class="block text-sm font-medium text-[#1A1A1A] mb-2">
                 טלפון <span class="text-red-500" aria-hidden="true">*</span>
               </label>
-              <input type="tel" id="f-phone" name="טלפון"
+              <input type="tel" id="f-phone" name="phone"
                      required aria-required="true" dir="ltr"
                      placeholder="050-000-0000"
                      class="w-full border border-[#E5E5E5] rounded-[4px]
-                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#AAAAAA]
+                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#767676]
                             transition-colors">
             </div>
             <div>
               <label for="f-email" class="block text-sm font-medium text-[#1A1A1A] mb-2">
                 דוא"ל <span class="text-red-500" aria-hidden="true">*</span>
               </label>
-              <input type="email" id="f-email" name="דוא-ל"
+              <input type="email" id="f-email" name="email"
                      required aria-required="true" dir="ltr"
                      placeholder="email@company.co.il"
                      class="w-full border border-[#E5E5E5] rounded-[4px]
-                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#AAAAAA]
+                            px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#767676]
                             transition-colors">
             </div>
           </div>
 
           <div class="mb-7">
             <label for="f-message" class="block text-sm font-medium text-[#1A1A1A] mb-2">תיאור הצורך</label>
-            <textarea id="f-message" name="תיאור הצורך" rows="4"
+            <textarea id="f-message" name="message" rows="4"
                       placeholder="תארו בקצרה את האתגר או השירות הנדרש"
                       class="w-full border border-[#E5E5E5] rounded-[4px]
-                             px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#AAAAAA]
+                             px-4 py-3 text-sm text-[#1A1A1A] placeholder-[#767676]
                              transition-colors resize-none"></textarea>
+          </div>
+
+          <div id="form-error" class="hidden mb-5 text-sm text-red-700 bg-red-50 border border-red-200 rounded-[4px] px-4 py-3" role="alert">
+            אירעה שגיאה בשליחת הפנייה. נסו שוב, או פנו אלינו טלפונית או בוואטסאפ.
           </div>
 
           <button type="submit"
@@ -778,6 +1411,14 @@
           </button>
 
         </form>
+
+        <div id="form-success" class="hidden text-center py-8" role="status" aria-live="polite">
+          <div class="inline-flex items-center justify-center w-14 h-14 bg-[#FFCA1E]/15 rounded-[4px] mb-4" aria-hidden="true">
+            <i data-lucide="check-circle" class="w-7 h-7 text-[#1A1A1A]"></i>
+          </div>
+          <h3 class="font-bold text-lg text-[#1A1A1A] mb-2">הפנייה נשלחה בהצלחה</h3>
+          <p class="text-[#666666] text-sm">תודה שפניתם ל-Karber. נחזור אליכם בהקדם.</p>
+        </div>
       </div>
 
       <!-- Contact details -->
@@ -871,8 +1512,8 @@
       <nav aria-label="ניווט תחתון">
         <ul class="space-y-3">
           <li><a href="#about"    class="text-white/55 text-sm hover:text-white transition-colors">אודות</a></li>
-          <li><a href="#services" class="text-white/55 text-sm hover:text-white transition-colors">שירותים</a></li>
-          <li><a href="#results"  class="text-white/55 text-sm hover:text-white transition-colors">תוצאות</a></li>
+          <li><a href="#services" class="text-white/55 text-sm hover:text-white transition-colors">טכנולוגיות</a></li>
+          <li><a href="#results"  class="text-white/55 text-sm hover:text-white transition-colors">גלריה</a></li>
           <li><a href="#why"      class="text-white/55 text-sm hover:text-white transition-colors">למה KARBER</a></li>
           <li><a href="#contact"  class="text-white/55 text-sm hover:text-white transition-colors">צרו קשר</a></li>
           <li><a href="#accessibility" class="text-white/55 text-sm hover:text-white transition-colors">הצהרת נגישות</a></li>
@@ -930,24 +1571,13 @@
     <h2 id="a11y-statement-heading" class="text-xl font-bold text-[#1A1A1A] mb-5">הצהרת נגישות</h2>
     <div class="space-y-4 text-[#666666] text-sm leading-relaxed">
       <p>
-        האתר נבנה בהתאם לתקן הישראלי 5568 ברמה AA המבוסס על WCAG 2.1.
-        אנו פועלים להנגיש את האתר לכלל הציבור כולל אנשים עם מוגבלויות.
+        אתר Karber הונגש בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות),
+        התשע"ג–2013, ועומד בדרישות התקן הישראלי ת"י 5568 ברמת AA (WCAG 2.1). האתר תומך בניווט
+        מקלדת, בקוראי מסך, בניגודיות תקנית ובתפריט נגישות מובנה. אם נתקלתם בקושי כלשהו, נשמח שתפנו אלינו:
+        <a href="mailto:avia@karber.co.il" dir="ltr"
+           class="text-[#1A1A1A] font-medium underline underline-offset-2 hover:text-[#FFCA1E] transition-colors">avia@karber.co.il</a>
       </p>
-      <p>האתר תומך ב:</p>
-      <ul class="list-disc list-inside space-y-1 pr-2">
-        <li>ניווט מלא באמצעות מקלדת</li>
-        <li>קוראי מסך (NVDA, JAWS, VoiceOver)</li>
-        <li>יחסי ניגודיות עומדים בדרישות AA</li>
-        <li>תוויות ותיאורים לכל האלמנטים האינטראקטיביים</li>
-        <li>הגדלת גופן וכלי נגישות מובנים</li>
-      </ul>
-      <p>
-        נתקלתם בבעיית נגישות? אנא פנו אלינו:
-        <a href="mailto:info@karber.co.il"
-           class="text-[#1A1A1A] font-medium underline underline-offset-2 hover:text-[#FFCA1E] transition-colors">
-          info@karber.co.il
-        </a>
-      </p>
+      <p class="text-xs text-[#999999]">עודכן לאחרונה: מאי 2026</p>
     </div>
   </div>
 </section>
@@ -1049,7 +1679,7 @@
      SCRIPTS
 ════════════════════════════ -->
 <script>
-  lucide.createIcons();
+  if (window.lucide) lucide.createIcons();
 
   // ── Hamburger + keyboard ──
   const hamburger = document.getElementById('hamburger');
@@ -1078,11 +1708,96 @@
     if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMenu();
   });
 
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      if (mobileMenu.classList.contains('open')) { closeMenu(); hamburger.focus(); }
-      if (a11yPanel.classList.contains('open')) { closeA11y(); a11yBtn.focus(); }
-    }
+  // ── Service accordion ──
+  document.querySelectorAll('.svc-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', (!isOpen).toString());
+      panel.classList.toggle('open', !isOpen);
+      btn.querySelector('.svc-label').textContent = isOpen ? 'קרא עוד' : 'הצג פחות';
+      if (!isOpen && window.lucide) lucide.createIcons();
+    });
+  });
+
+  // ── FAQ accordion ──
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', (!isOpen).toString());
+      panel.classList.toggle('open', !isOpen);
+    });
+  });
+
+  // ── Gallery filter ──
+  const galFilters = document.querySelectorAll('.gal-filter');
+  const galItems = document.querySelectorAll('.gal-item');
+
+  galFilters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      // visual active state
+      galFilters.forEach(b => {
+        b.classList.remove('bg-[#1A1A1A]', 'text-white', 'border-[#1A1A1A]');
+        b.classList.add('bg-white', 'text-[#666666]', 'border-[#E5E5E5]');
+      });
+      btn.classList.add('bg-[#1A1A1A]', 'text-white', 'border-[#1A1A1A]');
+      btn.classList.remove('bg-white', 'text-[#666666]', 'border-[#E5E5E5]');
+      // filter items
+      galItems.forEach(item => {
+        const show = filter === 'all' || item.dataset.cat === filter;
+        item.style.display = show ? '' : 'none';
+      });
+      rebuildLightboxList();
+    });
+  });
+
+  // ── Lightbox ──
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lbClose = document.getElementById('lightbox-close');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+  let lbList = [];
+  let lbIndex = 0;
+
+  function rebuildLightboxList() {
+    lbList = Array.from(galItems).filter(i => i.style.display !== 'none');
+  }
+  rebuildLightboxList();
+
+  function openLightbox(item) {
+    rebuildLightboxList();
+    lbIndex = lbList.indexOf(item);
+    showLightbox();
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function showLightbox() {
+    const item = lbList[lbIndex];
+    if (!item) return;
+    lightboxImg.src = item.dataset.src;
+    lightboxImg.alt = item.dataset.caption || '';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function lbStep(dir) {
+    lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+    showLightbox();
+  }
+
+  galItems.forEach(item => {
+    item.addEventListener('click', () => openLightbox(item));
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', () => lbStep(-1));
+  lbNext.addEventListener('click', () => lbStep(1));
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
   });
 
   // ── Scroll animations ──
@@ -1152,6 +1867,19 @@
     if (!widget.contains(e.target)) closeA11y();
   });
 
+  // ── Global keyboard (Escape) ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (mobileMenu.classList.contains('open')) { closeMenu(); hamburger.focus(); }
+      if (a11yPanel.classList.contains('open')) { closeA11y(); a11yBtn.focus(); }
+      if (lightbox.classList.contains('open')) { closeLightbox(); }
+    }
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'ArrowRight') lbStep(-1);   // RTL: right = previous
+      if (e.key === 'ArrowLeft')  lbStep(1);    // RTL: left = next
+    }
+  });
+
   document.getElementById('a11y-font-minus').addEventListener('click', () => {
     fontScale = Math.max(0.8, parseFloat((fontScale - 0.1).toFixed(1)));
     localStorage.setItem('a11y-font', fontScale);
@@ -1187,6 +1915,43 @@
     ['a11y-font','a11y-contrast','a11y-links','a11y-pause'].forEach(k => localStorage.removeItem(k));
     applyA11y();
   });
+
+  // ── Contact form (Netlify Forms, AJAX submit — stays on page) ──
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('form-error');
+      errBox.classList.add('hidden');
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      const btn = contactForm.querySelector('button[type="submit"]');
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'שולח...';
+
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(contactForm)).toString()
+        });
+        if (!res.ok) throw new Error('submit failed: ' + res.status);
+        contactForm.style.display = 'none';
+        const ok = document.getElementById('form-success');
+        ok.classList.remove('hidden');
+        ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        errBox.classList.remove('hidden');
+      }
+    });
+  }
 </script>
 
 </body>

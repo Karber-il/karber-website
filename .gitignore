@@ -2,3 +2,5 @@
 .claude/
 .netlify/
 node_modules/
+
+_to_delete/
