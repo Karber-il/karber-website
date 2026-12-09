@@ -220,7 +220,7 @@ body.pause-animations .fx-cutout > img { translate: none !important; }
    The transition sits on the "drawn" state only, so nothing ever animates backwards on load.
    Without JavaScript a <noscript> rule in each page shows them drawn. */
 .fx-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.fx-in + .fx-lines path,
+.fx-in.fx-loaded + .fx-lines path,
 .fx-lines.on path { stroke-dashoffset: 0; transition: stroke-dashoffset 3s cubic-bezier(0.45, 0.05, 0.25, 1) 1.2s; }
 .fx-lines--clip { overflow: hidden; }
 /* in the top photo the lines are one more picture layer: same box and same movement as the photo */

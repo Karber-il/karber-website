@@ -23,17 +23,14 @@
 
   function clamp(n, lo, hi) { return n < lo ? lo : n > hi ? hi : n; }
 
-  /* A frame opens, and its lines draw, only once its photo has arrived. */
-  function ready(el) {
+  /* A frame opens when it scrolls into view. Its lines wait for the photo (.fx-loaded).
+     The frame must not wait for the photo: a lazy photo inside a closed frame never loads. */
+  frames.forEach(function (el) {
     var img = el.querySelector('img');
-    if (!img || (img.complete && img.naturalWidth)) return true;
-    if (!img.fxWait) {
-      img.fxWait = true;
-      img.addEventListener('load', queue);
-      img.addEventListener('error', function () { el.classList.add('fx-in'); });
-    }
-    return false;
-  }
+    function done() { el.classList.add('fx-loaded'); }
+    if (!img || (img.complete && img.naturalWidth)) done();
+    else { img.addEventListener('load', done); img.addEventListener('error', done); }
+  });
 
   function update() {
     queued = false;
@@ -54,7 +51,7 @@
     for (i = 0; i < visible.length; i++) {
       el = visible[i];
       r = el.getBoundingClientRect();
-      if (r.top < vh * 0.88 && ready(el)) el.classList.add('fx-in');
+      if (r.top < vh * 0.88) el.classList.add('fx-in');
       el.style.setProperty('--fx-t',
         clamp((vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2), -1, 1).toFixed(3));
     }
