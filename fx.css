@@ -1,0 +1,138 @@
+/* ══════════════════════════════════════════════════════════════
+   Karber — layered visuals and scroll effects
+   Shared by every page. Loaded after the inline styles; needs fx.js.
+   Without JavaScript nothing here hides or moves content.
+
+   Building blocks
+   .fx-hero            a section whose picture is built from layers
+   .fx-layer           one full-bleed layer inside it (photo or transparent cutout)
+   .fx-layer--fg       a transparent foreground cutout, moves against the background
+   .fx-mist            drifting transparent mist along the bottom edge
+   .fx-hero-content    the text block, eases out as the hero leaves
+   .fx-reveal          an image frame that wipes open when it scrolls into view
+   .fx-cutout          a transparent product picture standing on the dark page
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Layered hero ── */
+.fx-hero { --fx-p: 0; z-index: 1; }
+
+.fx-hero .fx-layer {
+  position: absolute;
+  left: 0;
+  top: -6%;
+  width: 100%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+  transform: translate3d(0, calc(var(--fx-p) * var(--fx-shift, 5%)), 0);
+  will-change: transform;
+}
+.fx-hero .fx-layer--fg { --fx-shift: -1.5%; }
+
+.fx-hero .fx-hero-content {
+  opacity: calc(1 - var(--fx-p) * 1.6);
+  transform: translate3d(0, calc(var(--fx-p) * -36px), 0);
+}
+
+/* ── Mist: a transparent layer that crosses into the next section ── */
+.fx-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -72px;
+  height: clamp(200px, 30vw, 400px);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.38;
+  transform: translate3d(0, calc(var(--fx-p) * -48px), 0);
+}
+.fx-mist::before,
+.fx-mist::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  aspect-ratio: 8192 / 768;            /* four tiles of the 2048×768 texture */
+  background: url('images/layers/mist.webp') repeat-x 0 0 / 25% 100%;
+  animation: fx-mist-drift 110s linear infinite;
+  will-change: transform;
+}
+.fx-mist::after {
+  top: 18%;
+  height: 82%;
+  opacity: 0.6;
+  animation-duration: 170s;
+  animation-direction: reverse;
+}
+@keyframes fx-mist-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-25%, 0, 0); }   /* exactly one tile: seamless loop */
+}
+
+/* ── Image frames: wipe open, then drift slowly inside the frame ── */
+.fx-ready .fx-reveal {
+  clip-path: inset(0 0 0 100%);                  /* opens right-to-left, the reading direction */
+  transition: clip-path 1.1s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.fx-ready .fx-reveal.fx-in { clip-path: inset(0 0 0 0); }
+
+.fx-ready .fx-reveal > img {
+  scale: 1.18;
+  translate: 0 calc(var(--fx-t, 0) * 2.4%);
+  transition: scale 1.6s cubic-bezier(0.2, 0.7, 0.1, 1), transform 0.6s ease;
+}
+.fx-ready .fx-reveal.fx-in > img { scale: 1.06; }
+
+/* ── Transparent cutout on the dark page ── */
+.fx-cutout {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+}
+.fx-cutout::before {                              /* soft pool of light behind the object */
+  content: '';
+  position: absolute;
+  inset: 4% 4% 12%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 72%);
+  z-index: -1;
+}
+.fx-cutout::after {                               /* contact shadow on the floor */
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 1%;
+  height: 9%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0) 74%);
+  z-index: -1;
+}
+.fx-cutout > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.45));
+  translate: 0 calc(var(--fx-t, 0) * -3%);
+}
+
+/* ── Motion off: the operating-system setting, or the site's own accessibility switch ── */
+@media (prefers-reduced-motion: reduce) {
+  .fx-hero .fx-layer,
+  .fx-hero .fx-hero-content,
+  .fx-mist { transform: none !important; }
+  .fx-hero .fx-hero-content { opacity: 1 !important; }
+  .fx-mist::before, .fx-mist::after { animation: none !important; }
+  .fx-ready .fx-reveal { clip-path: none !important; }
+  .fx-ready .fx-reveal > img { scale: 1 !important; translate: none !important; }
+  .fx-cutout > img { translate: none !important; }
+}
+body.pause-animations .fx-hero .fx-layer,
+body.pause-animations .fx-hero .fx-hero-content,
+body.pause-animations .fx-mist { transform: none !important; }
+body.pause-animations .fx-hero .fx-hero-content { opacity: 1 !important; }
+body.pause-animations .fx-mist::before,
+body.pause-animations .fx-mist::after { animation: none !important; }
+body.pause-animations .fx-reveal { clip-path: none !important; }
+body.pause-animations .fx-reveal > img { scale: 1 !important; translate: none !important; }
+body.pause-animations .fx-cutout > img { translate: none !important; }

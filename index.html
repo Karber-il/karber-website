@@ -643,6 +643,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="fx.css">
 </head>
 
 <body class="bg-[#262626] text-white antialiased">
@@ -729,17 +730,25 @@
 <!-- ════════════════════════════
      §1 HERO
 ════════════════════════════ -->
-<section id="hero" class="relative min-h-screen" style="min-height:100svh;" aria-label="כותרת ראשית">
+<section id="hero" class="relative min-h-screen fx-hero" style="min-height:100svh;" aria-label="כותרת ראשית">
 
-  <!-- BG image + overlay -->
+  <!-- Picture, built from layers (see fx.css). Back to front:
+       1. background photo   2. optional transparent foreground cutout   3. darkening gradient -->
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
     <img src="images/g/hero.jpg" alt=""
-         class="w-full h-full object-cover object-center" loading="eager" fetchpriority="high">
+         class="fx-layer object-center" loading="eager" fetchpriority="high">
+    <!-- Foreground slot. When the hero photo has been split into layers, the transparent
+         technician layer goes here and hero.jpg above is swapped for the filled-in background:
+    <img src="images/layers/hero-fg.webp" alt="" class="fx-layer fx-layer--fg object-center">
+    -->
     <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(18,18,18,0.92) 0%, rgba(18,18,18,0.25) 55%, rgba(18,18,18,0.55) 100%);"></div>
   </div>
 
+  <!-- Mist: transparent layer that drifts across the edge into the next section -->
+  <div class="fx-mist" aria-hidden="true"></div>
+
   <!-- Content -->
-  <div class="relative z-10 flex flex-col justify-end min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 sm:pb-28"
+  <div class="fx-hero-content relative z-10 flex flex-col justify-end min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 sm:pb-28"
        style="min-height:100svh; padding-top:96px;">
 
     <h1 class="mb-6 max-w-4xl">
@@ -823,10 +832,10 @@
 
       <!-- Image -->
       <div class="fade-up delay-2">
-        <div class="relative">
+        <div class="fx-reveal relative overflow-hidden border border-[#474747]">
           <img src="images/g/38.jpg"
                alt="מתקן תעשייתי - Karber מספקת ניקוי מקצועי לתשתיות כבדות"
-               class="w-full h-72 sm:h-80 lg:h-[460px] object-cover rounded-none border border-[#474747]">
+               class="w-full h-72 sm:h-80 lg:h-[460px] object-cover rounded-none">
 
         </div>
       </div>
@@ -849,7 +858,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 lg:gap-y-24">
       <a href="dry-ice.html" class="tile fade-up delay-1 group block">
-        <div class="overflow-hidden aspect-[4/3] bg-[#171717]">
+        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
           <img src="images/g/t-dryice.jpg" alt="סילון פתיתי קרח יבש בפעולה על רכיב תעשייתי מדויק" class="tile-img w-full h-full object-cover" loading="lazy">
         </div>
         <div class="pt-6">
@@ -859,7 +868,7 @@
         </div>
       </a>
       <a href="thermal.html" class="tile fade-up delay-2 group block">
-        <div class="overflow-hidden aspect-[4/3] bg-[#171717]">
+        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
           <img src="images/g/t-thermal.jpg" alt="ניקוי תרמי - הדחה בלחץ מבוקר של מערכת תהליך תעשייתית" class="tile-img w-full h-full object-cover" loading="lazy">
         </div>
         <div class="pt-6">
@@ -869,7 +878,7 @@
         </div>
       </a>
       <a href="ahu.html" class="tile fade-up delay-1 group block">
-        <div class="overflow-hidden aspect-[4/3] bg-[#171717]">
+        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
           <img src="images/g/t-ahu.jpg" alt="הברשת סוללת קירור ביחידת טיפול באוויר, לפני הקצפה והדחה" class="tile-img w-full h-full object-cover" loading="lazy">
         </div>
         <div class="pt-6">
@@ -879,7 +888,7 @@
         </div>
       </a>
       <a href="cleanroom.html" class="tile fade-up delay-2 group block">
-        <div class="overflow-hidden aspect-[4/3] bg-[#171717]">
+        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
           <img src="images/g/t-cleanroom.jpg" alt="ניקוי חדרים נקיים ISO 7 - פארמה ומיקרואלקטרוניקה" class="tile-img w-full h-full object-cover" loading="lazy">
         </div>
         <div class="pt-6">
@@ -1938,5 +1947,6 @@
   }
 </script>
 
+<script src="fx.js" defer></script>
 </body>
 </html>

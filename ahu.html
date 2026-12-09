@@ -337,6 +337,7 @@
        Defines: Organization, LocalBusiness, Services, FAQ, Person.
   ════════════════════════════════════════════════════ -->
   
+  <link rel="stylesheet" href="fx.css">
 </head>
 
 <body class="bg-[#262626] text-white antialiased">
@@ -420,12 +421,12 @@
 ════════════════════════════ -->
 <main id="main-content">
 
-<section class="relative" style="min-height:78svh;" aria-label="יחידות טיפול באוויר וסוללות קירור">
+<section class="relative fx-hero" style="min-height:78svh;" aria-label="יחידות טיפול באוויר וסוללות קירור">
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img src="images/g/t-ahu.jpg" alt="" class="w-full h-full object-cover object-center" loading="eager" fetchpriority="high">
+    <img src="images/g/t-ahu.jpg" alt="" class="fx-layer object-center" loading="eager" fetchpriority="high">
     <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(18,18,18,0.94) 0%, rgba(18,18,18,0.3) 55%, rgba(18,18,18,0.6) 100%);"></div>
   </div>
-  <div class="relative z-10 flex flex-col justify-end max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" style="min-height:78svh; padding-top:120px;">
+  <div class="fx-hero-content relative z-10 flex flex-col justify-end max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" style="min-height:78svh; padding-top:120px;">
     <a href="index.html#services" class="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white mb-6 self-start"><i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i> הטכנולוגיות שלנו</a>
     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-light text-white leading-[1.08] tracking-tight max-w-4xl mb-6">יחידות טיפול באוויר וסוללות קירור</h1>
     <p class="text-lg sm:text-xl text-white/80 font-light max-w-2xl leading-relaxed">ניקוי עומק של סוללות קירור ביט״א, במעבים ובמאיידים — בפרוטוקול קבוע, עם מדידת ספיקת אוויר לפני ואחרי ודוח ביצוע הנדסי למזמין.</p>
@@ -962,5 +963,6 @@
   }
 </script>
 
+<script src="fx.js" defer></script>
 </body>
 </html>

@@ -6,6 +6,8 @@ Read `docs/mistakes.md` before any design or debug session. Decisions and their 
 ## Structure
 - `index.html` + one page per technology: `dry-ice.html`, `thermal.html`, `ahu.html`, `cleanroom.html`
 - `images/` originals, `images/g/` graded copies used by the pages
+- `fx.css` + `fx.js` shared layer and scroll effects (hero parallax, mist, image reveal, `.fx-cutout` for transparent images). Loaded by every page. Respects reduced motion and the pause-animations switch
+- `images/layers/` transparent layers (WebP with alpha): mist, hero foreground, machine cutouts
 - `training/` technicians' training game (separate app, own `sw.js` cache version)
 - Tailwind via CDN (config inline in each page), Lucide icons, Heebo font
 
@@ -17,6 +19,7 @@ Read `docs/mistakes.md` before any design or debug session. Decisions and their 
 - No abrasive blasting and no UHP service anywhere (pages, meta, schema, `llms.txt`).
 - No testimonials, no client logos, no statistics without a source.
 - Field photos: dry-ice work is shown only with a white coverall.
+- AI-generated images: only for illustration, atmosphere layers and cutouts of our own equipment photos. Never in the field gallery or before/after, and never to add people, protective gear or results that were not there.
 - Changing a page means updating `sitemap.xml` and `llms.txt` too.
 - Changing any file under `training/` means bumping `karber-vN` in `training/sw.js`.
 
