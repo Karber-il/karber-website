@@ -311,8 +311,6 @@
     main input, main textarea { background: #1F1F1F !important; color: #fff !important; border-color: #5A5A5A !important; }
     main input::placeholder, main textarea::placeholder { color: #8C8C8C; }
     main img.border { border-color: #474747; }
-      .tile-img { transition: transform .6s ease; }
-    .tile:hover .tile-img { transform: scale(1.03); }
     .tile:hover .tile-link { color: #FFCA1E; }
     .tile-link svg { transition: transform .25s ease; }
     .tile:hover .tile-link svg { transform: translateX(-4px); }
@@ -644,6 +642,8 @@
   }
   </script>
   <link rel="stylesheet" href="fx.css">
+  <noscript><style>.fx-lines path{stroke-dashoffset:0}</style></noscript>
+  <link rel="preload" as="image" href="images/g/hero.jpg" imagesrcset="images/g/sm/hero.jpg 1300w, images/g/hero.jpg 2400w" imagesizes="100vw" fetchpriority="high">
 </head>
 
 <body class="bg-[#262626] text-white antialiased">
@@ -734,18 +734,30 @@
 
   <!-- Picture, built from layers (see fx.css). Back to front:
        1. background photo   2. optional transparent foreground cutout   3. darkening gradient -->
-  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img src="images/g/hero.jpg" alt=""
+  <div class="fx-pic absolute inset-0 overflow-hidden">
+    <img src="images/g/hero.jpg" srcset="images/g/sm/hero.jpg 1300w, images/g/hero.jpg 2400w" sizes="100vw" alt=""
          class="fx-layer object-center" loading="eager" fetchpriority="high">
     <!-- Foreground slot. When the hero photo has been split into layers, the transparent
          technician layer goes here and hero.jpg above is swapped for the filled-in background:
     <img src="images/layers/hero-fg.webp" alt="" class="fx-layer fx-layer--fg object-center">
     -->
+    <!-- Hairlines on the photo's own edges (lines fitted to hero.jpg, 2400x1800). No text. Sits under the darkening gradient, so the lines fade out where the title is.
+         Every path starts at its right end, so they are all drawn together, right to left. -->
+    <svg class="fx-layer fx-lines" viewBox="0 0 2400 1800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      
+        <path class="acc" pathLength="1" d="M2437 76L1405 814"/>
+        <path pathLength="1" d="M2435 181L474 -40"/>
+        <path pathLength="1" d="M2012 1840L1575 1641"/>
+        <path pathLength="1" d="M400 484L290 -36"/>
+        <path pathLength="1" d="M650 657L576 164"/>
+        <path pathLength="1" d="M1176 739L725 1103"/>
+        <path pathLength="1" d="M1003 758L676 995"/>
+        <path pathLength="1" d="M1078 871L792 1110"/>
+      
+    </svg>
     <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(18,18,18,0.92) 0%, rgba(18,18,18,0.25) 55%, rgba(18,18,18,0.55) 100%);"></div>
   </div>
-
-  <!-- Mist: transparent layer that drifts across the edge into the next section -->
-  <div class="fx-mist" aria-hidden="true"></div>
+  </div>
 
   <!-- Content -->
   <div class="fx-hero-content relative z-10 flex flex-col justify-end min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 sm:pb-28"
@@ -796,9 +808,9 @@
 <!-- ════════════════════════════
      §2 ABOUT
 ════════════════════════════ -->
-<section id="about" class="py-24 lg:py-32 bg-[#262626]" aria-labelledby="about-heading">
+<section id="about" class="fx-clip py-24 lg:py-32 bg-[#262626]" aria-labelledby="about-heading">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 xl:gap-20 items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-14 xl:gap-20 items-center">
 
       <!-- Text -->
       <div class="fade-up">
@@ -831,13 +843,35 @@
       </div>
 
       <!-- Image -->
-      <div class="fade-up delay-2">
-        <div class="fx-reveal relative overflow-hidden border border-[#474747]">
-          <img src="images/g/38.jpg"
+      <div class="fade-up delay-2 relative">
+        <div class="fx-reveal fx-still relative overflow-hidden">
+          <img src="images/g/38.jpg" srcset="images/g/sm/38.jpg 1300w, images/g/38.jpg 1600w" sizes="(min-width: 1024px) 58vw, 100vw"
                alt="מתקן תעשייתי - Karber מספקת ניקוי מקצועי לתשתיות כבדות"
-               class="w-full h-72 sm:h-80 lg:h-[460px] object-cover rounded-none">
-
+               class="w-full h-80 sm:h-96 lg:h-[560px] xl:h-[640px] object-cover rounded-none">
         </div>
+        <!-- Hairlines on the photo's own edges (straight lines and curves fitted to the picture,
+             viewBox = 38.jpg 1600x1200). Lines that reach the frame carry on past it into the
+             page and fade out. No text. Every path starts at its right end. -->
+        <svg class="fx-lines" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="abh" gradientUnits="userSpaceOnUse" x1="68" x2="1532" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="0.041" stop-color="#fff"/><stop offset="0.959" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="abv" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-180" y2="1260"><stop offset="0" stop-color="#000"/><stop offset="0.125" stop-color="#fff"/><stop offset="0.958" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <mask id="abmh" maskUnits="userSpaceOnUse" x="68" y="-180" width="1464" height="1440"><rect x="68" y="-180" width="1464" height="1440" fill="url(#abh)"/></mask>
+              <mask id="abmv" maskUnits="userSpaceOnUse" x="68" y="-180" width="1464" height="1440"><rect x="68" y="-180" width="1464" height="1440" fill="url(#abv)"/></mask>
+            </defs>
+            <g mask="url(#abmh)"><g mask="url(#abmv)">
+              <path class="acc" pathLength="1" d="M1660 615.3L1560 631.0L1544 633.8L1528 636.9L1512 640.3L1496 644.0L1480 647.9L1464 652.0L1448 656.1L1432 660.2L1416 664.4L1400 668.5L1384 672.6L1368 676.5L1352 680.3L1336 684.0L1320 687.5L1304 690.7L1288 693.7L1272 696.5L1256 699.0L1240 701.3L1224 703.3L1208 705.0L1192 706.5L1176 707.6L1160 708.5L1144 709.1L1128 709.4L1112 709.5L1096 709.3L1080 708.9L1064 708.2L1048 707.3L1032 706.2L1016 704.8L1000 703.3L984 701.6L968 699.8L952 697.8L936 695.6L920 693.4L904 691.1L888 688.6L872 686.2L856 683.6L840 681.1L824 678.5L808 676.0L792 673.4L776 670.9L760 668.4L744 666.0L728 663.6L712 661.3L696 659.1L680 656.9L664 654.9L648 653.0L632 651.1L616 649.4L600 647.7L584 646.1L568 644.7L552 643.3L536 641.9L520 640.6L504 639.4L488 638.2L472 636.9L456 635.7L440 634.4L424 632.9L408 631.4L392 629.7L376 627.8L360 625.7L344 623.2L328 620.4L312 617.2L296 613.6L280 609.4L264 604.6L248 599.1"/>
+              <path pathLength="1" d="M1390 780.0L1374 784.3L1358 788.3L1342 791.9L1326 795.4L1310 798.5L1294 801.3L1278 803.9L1262 806.2L1246 808.3L1230 810.1L1214 811.7L1198 813.0L1182 814.1L1166 814.9L1150 815.6L1134 816.0L1118 816.2L1102 816.1L1086 815.9L1070 815.5L1054 814.8L1038 814.0L1022 813.0L1006 811.8L990 810.5L974 809.0L958 807.3L942 805.5L926 803.5L910 801.3L894 799.1L878 796.7L862 794.1L846 791.5L830 788.7L814 785.8L798 782.8L782 779.8L766 776.6L750 773.3L734 770.0L718 766.6L702 763.1L686 759.5L670 755.9L654 752.2L638 748.5L622 744.8L606 741.0L590 737.2L574 733.4L558 729.5L542 725.7L526 721.8L510 717.9L494 714.1L478 710.3L462 706.5L446 702.7L430 698.9"/>
+              <path pathLength="1" d="M1390 897.4L1374 902.3L1358 906.9L1342 911.1L1326 915.0L1310 918.6L1294 921.8L1278 924.8L1262 927.4L1246 929.8L1230 931.8L1214 933.5L1198 935.0L1182 936.2L1166 937.1L1150 937.7L1134 938.1L1118 938.2L1102 938.0L1086 937.6L1070 937.0L1054 936.1L1038 935.0L1022 933.7L1006 932.2L990 930.5L974 928.6L958 926.5L942 924.2L926 921.7L910 919.1L894 916.3L878 913.4L862 910.3L846 907.2L830 903.9L814 900.4L798 896.9L782 893.3L766 889.6L750 885.9L734 882.1L718 878.2L702 874.3L686 870.3L670 866.4L654 862.4L638 858.4L622 854.5L606 850.5L590 846.7L574 842.8L558 839.0L542 835.3L526 831.7L510 828.1L494 824.7L478 821.4L462 818.2L446 815.2L430 812.3L414 809.6L398 807.1L382 804.8L366 802.7L350 800.9"/>
+              <path pathLength="1" d="M1657 579L1225 242"/>
+              <path pathLength="1" d="M1659 361L1171 395"/>
+              <path pathLength="1" d="M1658 88L1220 173"/>
+              <path pathLength="1" d="M1658 2L903 183"/>
+              <path pathLength="1" d="M1658 7L-58 405"/>
+              <path pathLength="1" d="M1659 257L1280 303"/>
+              <path pathLength="1" d="M718 -180L-60 257"/>
+            </g></g>
+          </svg>
       </div>
 
     </div>
@@ -858,8 +892,24 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16 lg:gap-y-24">
       <a href="dry-ice.html" class="tile fade-up delay-1 group block">
-        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
-          <img src="images/g/t-dryice.jpg" alt="סילון פתיתי קרח יבש בפעולה על רכיב תעשייתי מדויק" class="tile-img w-full h-full object-cover" loading="lazy">
+        <div class="relative">
+          <div class="fx-reveal fx-still overflow-hidden aspect-[4/3] bg-[#171717]">
+            <img src="images/g/t-dryice.jpg" srcset="images/g/sm/t-dryice.jpg 1300w, images/g/t-dryice.jpg 1417w" sizes="(min-width: 1024px) 50vw, 100vw" alt="סילון פתיתי קרח יבש בפעולה על רכיב תעשייתי מדויק" class="tile-img w-full h-full object-cover" loading="lazy">
+          </div>
+          <svg class="fx-lines" viewBox="0 0 1417 1422" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="t0h" gradientUnits="userSpaceOnUse" x1="-71" x2="1488" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="0.045" stop-color="#fff"/><stop offset="0.955" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="t0v" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="31" y2="1274"><stop offset="0" stop-color="#000"/><stop offset="0.120" stop-color="#fff"/><stop offset="0.974" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <mask id="t0mh" maskUnits="userSpaceOnUse" x="-71" y="31" width="1559" height="1243"><rect x="-71" y="31" width="1559" height="1243" fill="url(#t0h)"/></mask>
+              <mask id="t0mv" maskUnits="userSpaceOnUse" x="-71" y="31" width="1559" height="1243"><rect x="-71" y="31" width="1559" height="1243" fill="url(#t0v)"/></mask>
+            </defs>
+            <g mask="url(#t0mh)"><g mask="url(#t0mv)">
+              <path class="acc" pathLength="1" d="M503 5L559 339"/>
+              <path pathLength="1" d="M913 7L863 335"/>
+              <path pathLength="1" d="M649 385L628 680"/>
+              <path pathLength="1" d="M779 385L796 680"/>
+            </g></g>
+          </svg>
         </div>
         <div class="pt-6">
           <h3 class="text-2xl sm:text-3xl font-light text-white leading-snug mb-2">ניקוי בקרח יבש (CO₂)</h3>
@@ -868,8 +918,23 @@
         </div>
       </a>
       <a href="thermal.html" class="tile fade-up delay-2 group block">
-        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
-          <img src="images/g/t-thermal.jpg" alt="ניקוי תרמי - הדחה בלחץ מבוקר של מערכת תהליך תעשייתית" class="tile-img w-full h-full object-cover" loading="lazy">
+        <div class="relative">
+          <div class="fx-reveal fx-still overflow-hidden aspect-[4/3] bg-[#171717]">
+            <img src="images/g/t-thermal.jpg" srcset="images/g/sm/t-thermal.jpg 1300w, images/g/t-thermal.jpg 2200w" sizes="(min-width: 1024px) 50vw, 100vw" alt="ניקוי תרמי - הדחה בלחץ מבוקר של מערכת תהליך תעשייתית" class="tile-img w-full h-full object-cover" loading="lazy">
+          </div>
+          <svg class="fx-lines" viewBox="0 0 2200 1650" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="t1h" gradientUnits="userSpaceOnUse" x1="-110" x2="2310" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="0.045" stop-color="#fff"/><stop offset="0.955" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="t1v" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-231" y2="1700"><stop offset="0" stop-color="#000"/><stop offset="0.120" stop-color="#fff"/><stop offset="0.974" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <mask id="t1mh" maskUnits="userSpaceOnUse" x="-110" y="-231" width="2420" height="1930"><rect x="-110" y="-231" width="2420" height="1930" fill="url(#t1h)"/></mask>
+              <mask id="t1mv" maskUnits="userSpaceOnUse" x="-110" y="-231" width="2420" height="1930"><rect x="-110" y="-231" width="2420" height="1930" fill="url(#t1v)"/></mask>
+            </defs>
+            <g mask="url(#t1mh)"><g mask="url(#t1mv)">
+              <path class="acc" pathLength="1" d="M1388 346L-108 178"/>
+              <path pathLength="1" d="M2306 206L-110 102"/>
+              <path pathLength="1" d="M2307 309L-108 118"/>
+            </g></g>
+          </svg>
         </div>
         <div class="pt-6">
           <h3 class="text-2xl sm:text-3xl font-light text-white leading-snug mb-2">ניקוי תרמי (80°C)</h3>
@@ -878,8 +943,24 @@
         </div>
       </a>
       <a href="ahu.html" class="tile fade-up delay-1 group block">
-        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
-          <img src="images/g/t-ahu.jpg" alt="הברשת סוללת קירור ביחידת טיפול באוויר, לפני הקצפה והדחה" class="tile-img w-full h-full object-cover" loading="lazy">
+        <div class="relative">
+          <div class="fx-reveal fx-still overflow-hidden aspect-[4/3] bg-[#171717]">
+            <img src="images/g/t-ahu.jpg" srcset="images/g/sm/t-ahu.jpg 1300w, images/g/t-ahu.jpg 1400w" sizes="(min-width: 1024px) 50vw, 100vw" alt="הברשת סוללת קירור ביחידת טיפול באוויר, לפני הקצפה והדחה" class="tile-img w-full h-full object-cover" loading="lazy">
+          </div>
+          <svg class="fx-lines" viewBox="0 0 1400 1050" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="t2h" gradientUnits="userSpaceOnUse" x1="-70" x2="1470" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="0.045" stop-color="#fff"/><stop offset="0.955" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="t2v" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-147" y2="1082"><stop offset="0" stop-color="#000"/><stop offset="0.120" stop-color="#fff"/><stop offset="0.974" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <mask id="t2mh" maskUnits="userSpaceOnUse" x="-70" y="-147" width="1540" height="1228"><rect x="-70" y="-147" width="1540" height="1228" fill="url(#t2h)"/></mask>
+              <mask id="t2mv" maskUnits="userSpaceOnUse" x="-70" y="-147" width="1540" height="1228"><rect x="-70" y="-147" width="1540" height="1228" fill="url(#t2v)"/></mask>
+            </defs>
+            <g mask="url(#t2mh)"><g mask="url(#t2mv)">
+              <path class="acc" pathLength="1" d="M1052 -147L-69 974"/>
+              <path pathLength="1" d="M1135 -145L-69 1059"/>
+              <path pathLength="1" d="M1249 -146L22 1081"/>
+              <path pathLength="1" d="M1326 -146L101 1080"/>
+            </g></g>
+          </svg>
         </div>
         <div class="pt-6">
           <h3 class="text-2xl sm:text-3xl font-light text-white leading-snug mb-2">יחידות טיפול באוויר וסוללות קירור</h3>
@@ -888,8 +969,25 @@
         </div>
       </a>
       <a href="cleanroom.html" class="tile fade-up delay-2 group block">
-        <div class="fx-reveal overflow-hidden aspect-[4/3] bg-[#171717]">
-          <img src="images/g/t-cleanroom.jpg" alt="ניקוי חדרים נקיים ISO 7 - פארמה ומיקרואלקטרוניקה" class="tile-img w-full h-full object-cover" loading="lazy">
+        <div class="relative">
+          <div class="fx-reveal fx-still overflow-hidden aspect-[4/3] bg-[#171717]">
+            <img src="images/g/t-cleanroom.jpg" srcset="images/g/sm/t-cleanroom.jpg 1300w, images/g/t-cleanroom.jpg 2200w" sizes="(min-width: 1024px) 50vw, 100vw" alt="ניקוי חדרים נקיים ISO 7 - פארמה ומיקרואלקטרוניקה" class="tile-img w-full h-full object-cover" loading="lazy">
+          </div>
+          <svg class="fx-lines" viewBox="0 0 2200 1650" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="t3h" gradientUnits="userSpaceOnUse" x1="-110" x2="2310" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="0.045" stop-color="#fff"/><stop offset="0.955" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="t3v" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-231" y2="1700"><stop offset="0" stop-color="#000"/><stop offset="0.120" stop-color="#fff"/><stop offset="0.974" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <mask id="t3mh" maskUnits="userSpaceOnUse" x="-110" y="-231" width="2420" height="1930"><rect x="-110" y="-231" width="2420" height="1930" fill="url(#t3h)"/></mask>
+              <mask id="t3mv" maskUnits="userSpaceOnUse" x="-110" y="-231" width="2420" height="1930"><rect x="-110" y="-231" width="2420" height="1930" fill="url(#t3v)"/></mask>
+            </defs>
+            <g mask="url(#t3mh)"><g mask="url(#t3mv)">
+              <path class="acc" pathLength="1" d="M2309 -31L1515 273"/>
+              <path pathLength="1" d="M2134 -229L944 390"/>
+              <path pathLength="1" d="M1476 -229L1476 800"/>
+              <path pathLength="1" d="M946 677L946 1696"/>
+              <path pathLength="1" d="M697 665L697 1695"/>
+            </g></g>
+          </svg>
         </div>
         <div class="pt-6">
           <h3 class="text-2xl sm:text-3xl font-light text-white leading-snug mb-2">חדרים נקיים ISO 7</h3>

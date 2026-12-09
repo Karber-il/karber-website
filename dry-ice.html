@@ -338,6 +338,7 @@
   ════════════════════════════════════════════════════ -->
   
   <link rel="stylesheet" href="fx.css">
+  <noscript><style>.fx-lines path{stroke-dashoffset:0}</style></noscript>
 </head>
 
 <body class="bg-[#262626] text-white antialiased">
@@ -423,7 +424,14 @@
 
 <section class="relative fx-hero" style="min-height:78svh;" aria-label="ניקוי בקרח יבש (CO₂)">
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img src="images/g/t-dryice.jpg" alt="" class="fx-layer object-center" loading="eager" fetchpriority="high">
+    <img src="images/g/t-dryice.jpg" srcset="images/g/sm/t-dryice.jpg 1300w, images/g/t-dryice.jpg 1417w" sizes="100vw" alt="" class="fx-layer object-center" loading="eager" fetchpriority="high">
+    <!-- Hairlines on the photo's own edges (same set as the home page tile). No text. Under the gradient, so they fade where the title is. -->
+    <svg class="fx-layer fx-lines" viewBox="0 0 1417 1422" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path class="acc" pathLength="1" d="M503 5L559 339"/>
+      <path pathLength="1" d="M913 7L863 335"/>
+      <path pathLength="1" d="M649 385L628 680"/>
+      <path pathLength="1" d="M779 385L796 680"/>
+    </svg>
     <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(18,18,18,0.94) 0%, rgba(18,18,18,0.3) 55%, rgba(18,18,18,0.6) 100%);"></div>
   </div>
   <!-- Mist: transparent layer that drifts across the edge into the next section -->

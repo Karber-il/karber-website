@@ -338,6 +338,7 @@
   ════════════════════════════════════════════════════ -->
   
   <link rel="stylesheet" href="fx.css">
+  <noscript><style>.fx-lines path{stroke-dashoffset:0}</style></noscript>
 </head>
 
 <body class="bg-[#262626] text-white antialiased">
@@ -423,7 +424,13 @@
 
 <section class="relative fx-hero" style="min-height:78svh;" aria-label="ניקוי תרמי (80°C)">
   <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
-    <img src="images/g/t-thermal.jpg" alt="" class="fx-layer object-center" loading="eager" fetchpriority="high">
+    <img src="images/g/t-thermal.jpg" srcset="images/g/sm/t-thermal.jpg 1300w, images/g/t-thermal.jpg 2200w" sizes="100vw" alt="" class="fx-layer object-center" loading="eager" fetchpriority="high">
+    <!-- Hairlines on the photo's own edges (same set as the home page tile). No text. Under the gradient, so they fade where the title is. -->
+    <svg class="fx-layer fx-lines" viewBox="0 0 2200 1650" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path class="acc" pathLength="1" d="M1388 346L-108 178"/>
+      <path pathLength="1" d="M2306 206L-110 102"/>
+      <path pathLength="1" d="M2307 309L-108 118"/>
+    </svg>
     <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(18,18,18,0.94) 0%, rgba(18,18,18,0.3) 55%, rgba(18,18,18,0.6) 100%);"></div>
   </div>
   <div class="fx-hero-content relative z-10 flex flex-col justify-end max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" style="min-height:78svh; padding-top:120px;">

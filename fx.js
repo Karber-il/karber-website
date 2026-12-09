@@ -2,7 +2,9 @@
    Sets two numbers and one class, nothing else:
      --fx-p  on each .fx-hero    0 at rest → 1 when the hero has scrolled away
      --fx-t  on each visible .fx-reveal / .fx-cutout    -1 (entering from below) → 1 (leaving at the top)
-     .fx-in  on a .fx-reveal once it has scrolled into view */
+     .fx-in  on a .fx-reveal once it has scrolled into view
+     --fx-mx / --fx-my  on each .fx-hero    mouse position, -1..1
+     .on     on the open hot spot (.hs) inside a .fx-anno */
 (function () {
   'use strict';
 
@@ -20,6 +22,18 @@
   }
 
   function clamp(n, lo, hi) { return n < lo ? lo : n > hi ? hi : n; }
+
+  /* A frame opens, and its lines draw, only once its photo has arrived. */
+  function ready(el) {
+    var img = el.querySelector('img');
+    if (!img || (img.complete && img.naturalWidth)) return true;
+    if (!img.fxWait) {
+      img.fxWait = true;
+      img.addEventListener('load', queue);
+      img.addEventListener('error', function () { el.classList.add('fx-in'); });
+    }
+    return false;
+  }
 
   function update() {
     queued = false;
@@ -40,7 +54,7 @@
     for (i = 0; i < visible.length; i++) {
       el = visible[i];
       r = el.getBoundingClientRect();
-      if (r.top < vh * 0.88) el.classList.add('fx-in');
+      if (r.top < vh * 0.88 && ready(el)) el.classList.add('fx-in');
       el.style.setProperty('--fx-t',
         clamp((vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2), -1, 1).toFixed(3));
     }
@@ -63,6 +77,82 @@
     frames.forEach(function (el) { io.observe(el); });
   } else {
     frames.forEach(function (el) { el.classList.add('fx-in'); });
+  }
+
+  /* Lines over the top photo start drawing once the photo has arrived. */
+  Array.prototype.forEach.call(document.querySelectorAll('.fx-hero .fx-lines'), function (svg) {
+    var img = svg.parentNode.querySelector('img');
+    function go() { window.setTimeout(function () { svg.classList.add('on'); }, 250); }
+    if (!img || (img.complete && img.naturalWidth)) go();
+    else { img.addEventListener('load', go); img.addEventListener('error', go); }
+  });
+
+  /* Hot spots: one open at a time. Hover, keyboard focus, Enter/Space or tap. */
+  Array.prototype.forEach.call(document.querySelectorAll('.fx-anno'), function (svg) {
+    var spots = Array.prototype.slice.call(svg.querySelectorAll('.hs'));
+    /* A label that would sit under the title, the text or a button steps aside (class .off). */
+    var hero = svg.closest('.fx-hero');
+    function textBox(el) {                         // the ink of the text, not the full-width block
+      if (el.tagName === 'A' || !document.createRange) return el.getBoundingClientRect();
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect();
+    }
+    function fit() {
+      if (!hero) return;
+      var blocks = hero.querySelectorAll('.fx-hero-content h1 span, .fx-hero-content p, .fx-hero-content a');
+      spots.forEach(function (g) {
+        g.classList.remove('off');
+        var r = g.getBoundingClientRect(), hit = false, i, b;
+        if (!r.width) return;
+        for (i = 0; i < blocks.length && !hit; i++) {
+          b = textBox(blocks[i]);
+          hit = r.left < b.right + 12 && r.right > b.left - 12 && r.top < b.bottom + 12 && r.bottom > b.top - 12;
+        }
+        if (hit) g.classList.add('off');
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+    function open(g) { spots.forEach(function (s) { if (!s.hasAttribute('data-open')) s.classList.toggle('on', s === g); }); }
+    spots.forEach(function (g, n) {
+      if (g.hasAttribute('data-open')) {            // fixed label: draws itself once, then stays
+        window.setTimeout(function () { g.classList.add('on'); }, 500 + n * 450);
+        return;
+      }
+      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(g); });
+      g.addEventListener('focus', function () { open(g); });
+      g.addEventListener('click', function () { open(g); });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(g); }
+      });
+    });
+  });
+
+  /* Mouse depth: --fx-mx / --fx-my on the hero, eased. Mouse only, off when motion is off. */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    heroes.forEach(function (el) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+      function step() {
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+        el.style.setProperty('--fx-mx', cx.toFixed(3));
+        el.style.setProperty('--fx-my', cy.toFixed(3));
+        if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) window.requestAnimationFrame(step);
+        else running = false;
+      }
+      function go() { if (!running) { running = true; window.requestAnimationFrame(step); } }
+      el.addEventListener('pointermove', function (e) {
+        if (motionOff()) { tx = 0; ty = 0; go(); return; }
+        var r = el.getBoundingClientRect();
+        tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
+        ty = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+        go();
+      });
+      el.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
+    });
   }
 
   window.addEventListener('scroll', queue, { passive: true });

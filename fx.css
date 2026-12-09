@@ -136,3 +136,107 @@ body.pause-animations .fx-mist::after { animation: none !important; }
 body.pause-animations .fx-reveal { clip-path: none !important; }
 body.pause-animations .fx-reveal > img { scale: 1 !important; translate: none !important; }
 body.pause-animations .fx-cutout > img { translate: none !important; }
+
+/* ── Line layer: hot spots and thin drawing lines over a real photo ──
+   .fx-anno   SVG with the photo's own viewBox and "slice", so every point stays on the same
+              spot of the picture at any screen size. Each <g class="hs"> is one hot spot:
+              a yellow dot that is always visible, and a line + label that open on hover,
+              keyboard focus or tap (class .on, one at a time, set by fx.js).
+              Without JavaScript all labels are simply shown.
+              .hs.m = also shown on phones (the point sits inside the cropped phone view).
+   .fx-frame  four corner marks + a one-line caption.
+   Mouse depth: fx.js sets --fx-mx / --fx-my (-1..1) on the hero.                          */
+.fx-hero { --fx-mx: 0; --fx-my: 0; }
+.fx-hero .fx-layer {
+  left: -1.5%; width: 103%;
+  transform: translate3d(calc(var(--fx-mx) * -12px), calc(var(--fx-p) * var(--fx-shift, 5%) + var(--fx-my) * -8px), 0);
+}
+.fx-hero .fx-hero-content { pointer-events: none; }
+.fx-hero .fx-hero-content a, .fx-hero .fx-hero-content button { pointer-events: auto; }
+
+.fx-hero .fx-anno { pointer-events: none; overflow: hidden; opacity: calc(1 - var(--fx-p) * 2.2); }
+.fx-anno .hs { outline: none; }
+.fx-anno .hs.off { visibility: hidden; }
+.fx-anno path, .fx-anno circle { vector-effect: non-scaling-stroke; }
+.fx-anno .hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.fx-anno .ln { fill: none; stroke: rgba(255,255,255,0.9); stroke-width: 1; }
+.fx-anno .dot { fill: #FFCA1E; }
+.fx-anno .ring { fill: none; stroke: #FFCA1E; stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+.fx-anno text { font-family: 'Heebo', sans-serif; font-weight: 300; font-size: 29px; fill: #fff; direction: rtl; }
+.fx-anno text.sub { font-size: 21px; fill: rgba(255,255,255,0.66); letter-spacing: 0.04em; }
+
+/* Phone, portrait: the photo sits in the top 63% of the screen instead of behind everything,
+   so more of it shows (person and tool together, both labels). Title and buttons overlap
+   its faded lower edge. .fx-pic is the picture wrapper. */
+@media (max-width: 639px) and (orientation: portrait) {
+  .fx-hero .fx-pic { bottom: auto; height: 63svh; }
+  .fx-hero .fx-pic::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
+    background: linear-gradient(to top, var(--fx-bg, #262626), rgba(38,38,38,0)); pointer-events: none; }
+  .fx-hero .fx-pic .fx-layer { width: auto; aspect-ratio: 4 / 3; left: 0; margin-left: calc((100vw - 94.08svh) * 0.31); }
+  .fx-hero .fx-pic .fx-anno { opacity: 1; }
+  .fx-anno text { font-size: 42px; }
+  .fx-anno text.sub { font-size: 34px; }
+  .fx-anno .ring { r: 20px; } .fx-anno .dot { r: 8px; }
+}
+/* Short phones: the title reaches up into the label area, so the labels step aside. */
+@media (max-width: 639px) and (max-height: 739px) { .fx-anno .hs { display: none; } }
+
+.fx-ready .fx-anno .ln { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.55s cubic-bezier(0.2,0.7,0.1,1); }
+.fx-ready .fx-anno text { opacity: 0; transition: opacity 0.3s ease; }
+.fx-ready .fx-anno .hs.on .ln { stroke-dashoffset: 0; }
+.fx-ready .fx-anno .hs.on text { opacity: 1; transition-delay: 0.3s; }
+.fx-ready .fx-anno .ring { animation: fx-pulse 2.4s ease-out infinite; }
+.fx-ready .fx-anno .hs.on .ring { animation: none; }
+.fx-anno .hs:focus-visible .ring { stroke: #fff; stroke-width: 2; }
+@keyframes fx-pulse { 0% { transform: scale(0.6); opacity: 1; } 70%, 100% { transform: scale(2.1); opacity: 0; } }
+
+.fx-frame { position: absolute; inset: 16px 16px 20px; pointer-events: none; opacity: calc(1 - var(--fx-p, 0) * 2);
+  transform: translate3d(calc(var(--fx-mx, 0) * 7px), calc(var(--fx-my, 0) * 5px), 0); }
+@media (min-width: 1024px) { .fx-frame { inset: 24px 28px 28px; } }
+.fx-frame i { position: absolute; width: 18px; height: 18px; border: 0 solid rgba(255,255,255,0.75); }
+.fx-frame i:nth-child(1) { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.fx-frame i:nth-child(2) { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.fx-frame i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.fx-frame i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+@media (max-width: 1023px) { .fx-frame i:nth-child(3), .fx-frame i:nth-child(4) { display: none; } }
+.fx-frame .fx-cap { position: absolute; top: 10px; left: 30px; font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.7); white-space: nowrap; }
+@media (min-width: 1024px) { .fx-frame .fx-cap { font-size: 12px; } }
+
+/* ── Hairlines on a photo (no text) ──
+   .fx-lines  SVG laid exactly over the photo (same viewBox + "slice"), placed right after the
+              .fx-reveal frame. Thin lines fitted to real edges of the picture. Lines that reach
+              the frame continue past it into the page and fade out. "difference" blending keeps
+              the same hairline readable on bright steel and on the dark page.
+              They draw themselves, all together, when the frame opens (.fx-in).
+   .fx-still  the photo does not zoom or drift, so it stays under its lines.
+   .fx-clip   on the section: nothing that leaves the frame can widen the page.
+   The photo itself is never darkened or filtered. */
+.fx-clip { overflow: hidden; overflow: clip; }
+.fx-ready .fx-reveal.fx-still > img, .fx-ready .fx-reveal.fx-still.fx-in > img { scale: 1; translate: none; }
+.fx-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; mix-blend-mode: difference; }
+.fx-lines path { fill: none; stroke: rgba(255,255,255,0.62); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.fx-lines path.acc { stroke: rgba(255,255,255,0.9); stroke-width: 1.1; }
+/* Lines are hidden until their moment. The photo is seen clean first; then they are drawn.
+   The transition sits on the "drawn" state only, so nothing ever animates backwards on load.
+   Without JavaScript a <noscript> rule in each page shows them drawn. */
+.fx-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fx-in + .fx-lines path,
+.fx-lines.on path { stroke-dashoffset: 0; transition: stroke-dashoffset 3s cubic-bezier(0.45, 0.05, 0.25, 1) 1.2s; }
+.fx-lines--clip { overflow: hidden; }
+/* in the top photo the lines are one more picture layer: same box and same movement as the photo */
+.fx-hero .fx-lines { right: auto; bottom: auto; overflow: hidden; }
+.fx-frame.fx-frame--in { inset: 14px; }
+@media (max-width: 1023px) { .fx-frame.fx-frame--in i:nth-child(3), .fx-frame.fx-frame--in i:nth-child(4) { display: block; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-ready .fx-anno .ln, .fx-ready .fx-anno text { transition: none !important; }
+  .fx-lines path { transition: none !important; stroke-dashoffset: 0 !important; }
+  .fx-ready .fx-anno .ring { animation: none !important; }
+  .fx-hero .fx-anno, .fx-frame { opacity: 1 !important; }
+  .fx-frame { transform: none !important; }
+}
+body.pause-animations .fx-anno .ln, body.pause-animations .fx-anno text { transition: none !important; }
+body.pause-animations .fx-lines path { transition: none !important; stroke-dashoffset: 0 !important; }
+body.pause-animations .fx-anno .ring { animation: none !important; }
+body.pause-animations .fx-hero .fx-anno, body.pause-animations .fx-frame { opacity: 1 !important; }
+body.pause-animations .fx-frame { transform: none !important; }
