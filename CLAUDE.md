@@ -13,7 +13,7 @@ Read `docs/mistakes.md` before any design or debug session. Decisions and their 
 
 ## Hard rules
 - Hebrew, RTL. Phone and email fields `dir="ltr"`.
-- Dark scheme only: dark grey backgrounds, white text, yellow `#FFCA1E` as accent. One logo: `images/logo-kb-light.png`.
+- Dark scheme only: near-black backgrounds (`#141518` main, `#1A1B1F` alternate and header, `#0E0F11` deepest; borders `#35373C`), white text, yellow `#FFCA1E` as accent. One logo: `images/logo-kb-light.png`.
 - Forbidden words: "שטיפה" (use "הדחה"), "24/7", "ניקיון" (only the slogan "לא קבלן ניקיון" stays).
 - Standards wording: "מותאמים ליעדי תקן". Never "עומד בתקן".
 - No abrasive blasting and no UHP service anywhere (pages, meta, schema, `llms.txt`).

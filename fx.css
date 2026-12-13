@@ -171,7 +171,7 @@ body.pause-animations .fx-cutout > img { translate: none !important; }
 @media (max-width: 639px) and (orientation: portrait) {
   .fx-hero .fx-pic { bottom: auto; height: 63svh; }
   .fx-hero .fx-pic::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%;
-    background: linear-gradient(to top, var(--fx-bg, #262626), rgba(38,38,38,0)); pointer-events: none; }
+    background: linear-gradient(to top, var(--fx-bg, #141518), rgba(20,21,24,0)); pointer-events: none; }
   .fx-hero .fx-pic .fx-layer { width: auto; aspect-ratio: 4 / 3; left: 0; margin-left: calc((100vw - 94.08svh) * 0.31); }
   .fx-hero .fx-pic .fx-anno { opacity: 1; }
   .fx-anno text { font-size: 42px; }
