@@ -49,4 +49,9 @@
   list.addEventListener('click', function(e){ if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   list.addEventListener('wheel', function(e){ set(y + e.deltaY); e.preventDefault(); }, { passive:false });
   set(0); window.KBhubList = { set:set, max:maxY };
+  try {
+    history.replaceState({ kb:'hub' }, '');
+    hub.addEventListener('click', function(e){ var c = e.target.closest ? e.target.closest('.hc') : null; if (c && !c.classList.contains('soon') && !(history.state && history.state.kb === 'mod')) history.pushState({ kb:'mod' }, ''); }, false);
+    window.addEventListener('popstate', function(){ if (hub.style.display === 'block') return; ['ah','ta','hd','pk','fm'].forEach(function(k){ var b = document.getElementById(k + 'Back'); var el = document.getElementById(k); if (b && el && el.style.display === 'block') b.click(); }); if (window.KB && window.KB.home) { var hm = document.getElementById('home'); var anyS = hm && hm.style.display !== 'block'; if (anyS) window.KB.home(); } if (window.KBhub) window.KBhub(); });
+  } catch (e) {}
 })();

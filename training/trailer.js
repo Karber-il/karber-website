@@ -136,14 +136,15 @@
 
   window.KBhub = function(){ showHub(); };
   function showHub(){ if (window.KBbriefHide) KBbriefHide(); stopLoop(); tp.style.display = 'none'; home.style.display = 'none'; var pkk = document.getElementById('pk'); if (pkk) pkk.style.display = 'none'; var fmm = document.getElementById('fm'); if (fmm) fmm.style.display = 'none'; var ahh = document.getElementById('ah'); if (ahh) ahh.style.display = 'none'; var taa = document.getElementById('ta'); if (taa) taa.style.display = 'none'; var hdd = document.getElementById('hd'); if (hdd) hdd.style.display = 'none'; hub.style.display = 'block'; }
-  function showMenu(){
+  var TEP = 0;
+  function showMenu(){ TEP++;
     if (window.KBbriefHide) KBbriefHide(); stopLoop(); tveil.classList.remove('on','scene'); tveil.innerHTML = '';
     var h = ''; LEVELS.forEach(function(l, i){ h += '<button class="lv' + (DONE[i] ? ' done' : '') + '" data-i="' + i + '" style="left:' + (i%2 ? 72 : 532) + 'px;top:' + (400 + Math.floor(i/2)*218) + 'px"><b>' + (i+1) + '</b><span>' + l.name + '</span></button>'; });
     $('lvs').innerHTML = h;
     Array.prototype.forEach.call(document.querySelectorAll('.lv'), function(b){ b.addEventListener('click', function(){ startLevel(+b.getAttribute('data-i')); }); });
     setGuide(GUIDE); hub.style.display = 'none'; tp.style.display = 'block'; $('tmenu').style.display = 'block';
   }
-  function startLevel(i){
+  function startLevel(i){ TEP++;
     L = LEVELS[i]; L.i = i; G.lvl = 0; G.rec = false; G.tp = 0; G.why = 0; var s = L.start, hx = s[0]-HITCH*Math.cos(s[2]), hy = s[1]-HITCH*Math.sin(s[2]);
     S = { x:s[0], y:s[1], th:s[2], ax:hx-LT*Math.cos(s[3]), ay:hy-LT*Math.sin(s[3]), ph:s[3], v:0, u:0, wheel:0, still:0, over:false, moved:false, ue:undefined, t:1000, last:performance.now(), wd:null };
     $('tmenu').style.display = 'none'; tveil.classList.remove('on','scene'); tveil.innerHTML = '';
@@ -208,17 +209,17 @@
   function card(html){ S.over = true; S.u = 0; S.v = 0; tveil.innerHTML = html; tveil.classList.add('on'); $('tWarn').style.opacity = 0; }
   function fail(msg){ tveil.classList.remove('scene');
     var p = msg.split('|'); beep(110,.22,'sawtooth',.16); try { if (navigator.vibrate) navigator.vibrate(120); } catch(e){}
-    var i = L.i;
-    setTimeout(function(){ card('<div class="card"><div class="bar"></div><svg class="ico" viewBox="0 0 150 150"><path d="M75 16 L138 128 L12 128 Z" fill="#ffca1e" stroke="#3a2e22" stroke-width="7" stroke-linejoin="round"/><path d="M75 56 L75 94" stroke="#3a2e22" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="111" r="6.5" fill="#3a2e22"/></svg><p>' + p[0] + '</p><div class="fix"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5f9a4a"/><path d="M18 31 L27 40 L43 21" fill="none" stroke="#fbf6ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + p[1] + '</span></div><button class="retry"><span>נסה שוב</span></button></div>');
+    var i = L.i, ep = TEP;
+    setTimeout(function(){ if (ep !== TEP) return; card('<div class="card"><div class="bar"></div><svg class="ico" viewBox="0 0 150 150"><path d="M75 16 L138 128 L12 128 Z" fill="#ffca1e" stroke="#3a2e22" stroke-width="7" stroke-linejoin="round"/><path d="M75 56 L75 94" stroke="#3a2e22" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="111" r="6.5" fill="#3a2e22"/></svg><p>' + p[0] + '</p><div class="fix"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5f9a4a"/><path d="M18 31 L27 40 L43 21" fill="none" stroke="#fbf6ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + p[1] + '</span></div><button class="retry"><span>נסה שוב</span></button></div>');
       tveil.querySelector('button').onclick = function(){ startLevel(i); }; }, 500);
     S.over = true; S.u = 0; S.v = 0;
   }
   function win(){
-    var i = L.i; DONE[i] = 1; try { localStorage.setItem('karberTDone', JSON.stringify(DONE)); } catch(e){}
+    var i = L.i, ep = TEP; DONE[i] = 1; try { localStorage.setItem('karberTDone', JSON.stringify(DONE)); } catch(e){}
     [660,880,1320].forEach(function(f, k){ setTimeout(function(){ beep(f,.22,'triangle',.12); }, k*130); });
     var SC = ['sc_sunrise','sc_road','sc_hall','sc_lift','sc_walk','sc_ice','hero','sc_sunset'];
     S.over = true; S.u = 0; S.v = 0; $('tWarn').style.opacity = 0; $('tHint').style.display = 'none';
-    setTimeout(function(){ if (!L || L.i !== i) return; tveil.classList.add('scene');
+    setTimeout(function(){ if (!L || L.i !== i || ep !== TEP) return; tveil.classList.add('scene');
       card('<img class="scimg" src="assets/' + SC[i] + '.jpg" alt=""><div class="scbar"><svg class="ok" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="#5f9a4a" stroke="#fbf6ec" stroke-width="7"/><path d="M45 77 L67 100 L107 54" fill="none" stroke="#fbf6ec" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><b>העגלה בחניה</b><button data-k="r">שוב</button>' + (i < 7 ? '<button class="n" data-k="n">הבא</button>' : '<button class="n" data-k="m">סיום</button>') + '</div>');
       tveil.querySelector('[data-k=r]').onclick = function(){ startLevel(i); };
       var nb = tveil.querySelector('[data-k=n]'); if (nb) nb.onclick = function(){ startLevel(i+1); };

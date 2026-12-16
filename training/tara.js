@@ -117,7 +117,8 @@
 
   function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; quiet(); }
   function clearVeil(){ veil.classList.remove('on','scene'); veil.innerHTML = ''; }
-  function showMenu(){
+  var EP = 0;
+  function showMenu(){ EP++;
     if (window.KBbriefHide) KBbriefHide(); stop(); clearVeil(); S = null;
     var h = ''; ST.forEach(function(s, i){ h += '<button class="tl' + (DONE[i] ? ' done' : '') + '" data-i="' + i + '" style="left:' + (1024-48-290-(i%3)*319) + 'px;top:' + (400 + Math.floor(i/3)*362) + 'px;background-image:url(assets/' + s.thumb + '.jpg)"><b>' + (i+1) + '</b><span>' + s.name + '</span></button>'; });
     $('taLs').innerHTML = h;
@@ -131,7 +132,7 @@
     else { var nx = S0.top === A ? B : A, old = S0.top; nx.src = 'assets/' + v + '.jpg'; nx.style.opacity = 1; old.style.opacity = 0; S0.top = nx; beep(420, .08, 'triangle', .05); }
     Array.prototype.forEach.call(bar.children, function(b){ b.classList.toggle('on', b.getAttribute('data-v') === v); });
   }
-  function start(i){
+  function start(i){ EP++;
     I = i; var s = ST[i]; clearVeil(); stop(); $('taMenu').style.display = 'none';
     $('taLab').textContent = (i+1) + '/' + N + '  ' + s.name;
     S = { done:{}, acc:{}, rot:{}, parts:[], badge:[], act:null, over:false, now:performance.now(), last:performance.now(), top:A, flash:0, fanV:s.fan0 === 0 ? 0 : 1, fanA:0, size:Math.floor(Math.random()*3), taped:i === 7 };
@@ -144,16 +145,16 @@
     else if (s.engine) engSet(true);
   }
   function fail(msg){
-    if (!S || S.over) return; S.over = true; S.act = null; S.pp = null; quiet(); var p = msg.split('|'), i = I;
+    if (!S || S.over) return; S.over = true; S.act = null; S.pp = null; quiet(); var p = msg.split('|'), i = I, ep = EP;
     beep(110,.22,'sawtooth',.16); try { if (navigator.vibrate) navigator.vibrate(120); } catch(e){}
-    setTimeout(function(){ if (I !== i) return; hint.style.display = 'none'; veil.classList.remove('scene');
+    setTimeout(function(){ if (I !== i || EP !== ep) return; hint.style.display = 'none'; veil.classList.remove('scene');
       veil.innerHTML = '<div class="card"><div class="bar"></div><svg class="ico" viewBox="0 0 150 150"><path d="M75 16 L138 128 L12 128 Z" fill="#ffca1e" stroke="#3a2e22" stroke-width="7" stroke-linejoin="round"/><path d="M75 56 L75 94" stroke="#3a2e22" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="111" r="6.5" fill="#3a2e22"/></svg><p>' + p[0] + '</p><div class="fix"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5f9a4a"/><path d="M18 31 L27 40 L43 21" fill="none" stroke="#fbf6ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + p[1] + '</span></div><button class="retry"><span>נסה שוב</span></button></div>';
       veil.classList.add('on'); veil.querySelector('button').onclick = function(){ start(i); }; }, 450);
   }
   function win(){
-    if (!S || S.over) return; S.over = true; S.act = null; S.pp = null; quiet(); var i = I, s = ST[i]; DONE[i] = 1; try { localStorage.setItem('karberRDone', JSON.stringify(DONE)); } catch(e){}
+    if (!S || S.over) return; S.over = true; S.act = null; S.pp = null; quiet(); var ep = EP, i = I, s = ST[i]; DONE[i] = 1; try { localStorage.setItem('karberRDone', JSON.stringify(DONE)); } catch(e){}
     [660,880,1320].forEach(function(f, k){ setTimeout(function(){ beep(f,.22,'triangle',.12); }, k*130); });
-    setTimeout(function(){ if (I !== i) return; hint.style.display = 'none'; veil.classList.add('scene');
+    setTimeout(function(){ if (I !== i || EP !== ep) return; hint.style.display = 'none'; veil.classList.add('scene');
       veil.innerHTML = '<img class="scimg" src="assets/' + s.sc + '.jpg" alt=""><div class="scbar">' + OKSVG + '<b>' + s.win + '</b><button data-k="r">שוב</button>' + (i < N-1 ? '<button class="n" data-k="n">הבא</button>' : '<button class="n" data-k="m">סיום</button>') + '</div>';
       veil.classList.add('on');
       veil.querySelector('[data-k=r]').onclick = function(){ start(i); };
@@ -318,7 +319,7 @@
       if (!best) return; var m = best.need ? best.need() : null; if (m) return fail(m);
       if (best.t === 'tap') return complete(best);
       S.act = { sp:best, p0:p, a:ang(p, best), off:{ x:0, y:0 } }; beep(240,.05,'square',.04); return; }
-    if (s.kind === 'ffoam' && S.t0) { if (Math.hypot(p.x-512, p.y-900) < 125) { var T = (S.now-S.t0)/1000*1.7; if (T < 10) fail(MSG.early); else if (T <= 15) win(); else fail(MSG.dry); } return; }
+    if (s.kind === 'ffoam' && S.t0) { if (Math.hypot(p.x-512, p.y-900) < 125) { var T = (S.now-S.t0)/1000*1.7; if (T < 10) fail(MSG.early); else if (T <= 19) win(); else fail(MSG.dry); } return; }
     if (s.kind === 'frinse' && !S.noz) { if (Math.hypot(p.x-330, p.y-1318) < 120) { S.noz = 1; beep(700,.1,'triangle',.1); } else if (Math.hypot(p.x-700, p.y-1318) < 120) fail(MSG.jet); return; }
     S.pp = p; });
   cv.addEventListener('pointermove', function(e){ if (!S || S.over) return; var p = pt(e), s = ST[I];

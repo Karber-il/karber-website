@@ -129,7 +129,8 @@
 
   function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; quiet(); }
   function clearVeil(){ veil.classList.remove('on','scene'); veil.innerHTML = ''; }
-  function showMenu(){
+  var EP = 0;
+  function showMenu(){ EP++;
     if (window.KBbriefHide) KBbriefHide(); stop(); clearVeil(); S = null;
     var h = ''; ST.forEach(function(s, i){ h += '<button class="pl' + (DONE[i] ? ' done' : '') + '" data-i="' + i + '" style="left:' + (1024-48-290-(i%3)*319) + 'px;top:' + (400 + Math.floor(i/3)*362) + 'px;background-image:url(assets/' + (s.thumb || s.view) + '.jpg)"><b>' + (i+1) + '</b><span>' + s.name + '</span></button>'; });
     $('pkLs').innerHTML = h;
@@ -143,7 +144,7 @@
     else { var nx = S0.top === A ? B : A, old = S0.top; nx.src = 'assets/' + v + '.jpg'; nx.style.opacity = 1; old.style.opacity = 0; S0.top = nx; beep(420, .08, 'triangle', .05); }
     Array.prototype.forEach.call(bar.children, function(b){ b.classList.toggle('on', b.getAttribute('data-v') === v); });
   }
-  function start(i){
+  function start(i){ EP++;
     I = i; var s = ST[i]; clearVeil(); stop(); $('pkMenu').style.display = 'none';
     $('pkLab').textContent = (i+1) + '/' + N + '  ' + s.name;
     S = { done:{}, acc:{}, rot:{}, parts:[], badge:[], gone:[], act:null, g:s.gauge || 0, over:false, now:performance.now(), last:performance.now(), zm:{ z:1, x:512, y:768 }, zc:{ z:1, tx:0, ty:0 }, top:A };
@@ -160,16 +161,16 @@
     if (window.KBbrief) { var eg = s.engine; KBbrief({ key:'p'+i, img:'assets/'+BI[i]+'.jpg', n:(i+1)+' / '+N, title:s.name, sub:SUB[i] }, null); if (eg && KBbriefOn()) { engSet(false); S.engWait = true; } }
   }
   function fail(msg){
-    if (!S || S.over) return; S.over = true; S.act = null; quiet(); var p = msg.split('|'), i = I;
+    if (!S || S.over) return; S.over = true; S.act = null; quiet(); var p = msg.split('|'), i = I, ep = EP;
     beep(110,.22,'sawtooth',.16); try { if (navigator.vibrate) navigator.vibrate(120); } catch(e){}
-    setTimeout(function(){ if (I !== i) return; veil.classList.remove('scene');
+    setTimeout(function(){ if (I !== i || EP !== ep) return; veil.classList.remove('scene');
       veil.innerHTML = '<div class="card"><div class="bar"></div><svg class="ico" viewBox="0 0 150 150"><path d="M75 16 L138 128 L12 128 Z" fill="#ffca1e" stroke="#3a2e22" stroke-width="7" stroke-linejoin="round"/><path d="M75 56 L75 94" stroke="#3a2e22" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="111" r="6.5" fill="#3a2e22"/></svg><p>' + p[0] + '</p><div class="fix"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5f9a4a"/><path d="M18 31 L27 40 L43 21" fill="none" stroke="#fbf6ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + p[1] + '</span></div><button class="retry"><span>נסה שוב</span></button></div>';
       veil.classList.add('on'); veil.querySelector('button').onclick = function(){ start(i); }; }, 450);
   }
   function win(){
-    if (!S || S.over) return; S.over = true; S.act = null; quiet(); var i = I, s = ST[i]; DONE[i] = 1; try { localStorage.setItem('karberPDone', JSON.stringify(DONE)); } catch(e){}
+    if (!S || S.over) return; S.over = true; S.act = null; quiet(); var ep = EP, i = I, s = ST[i]; DONE[i] = 1; try { localStorage.setItem('karberPDone', JSON.stringify(DONE)); } catch(e){}
     [660,880,1320].forEach(function(f, k){ setTimeout(function(){ beep(f,.22,'triangle',.12); }, k*130); });
-    setTimeout(function(){ if (I !== i) return; hint.style.display = 'none'; veil.classList.add('scene');
+    setTimeout(function(){ if (I !== i || EP !== ep) return; hint.style.display = 'none'; veil.classList.add('scene');
       veil.innerHTML = '<img class="scimg" src="assets/' + s.sc + '.jpg" alt=""><div class="scbar">' + OKSVG + '<b>' + s.win + '</b><button data-k="r">שוב</button>' + (i < N-1 ? '<button class="n" data-k="n">הבא</button>' : '<button class="n" data-k="m">סיום</button>') + '</div>';
       veil.classList.add('on');
       veil.querySelector('[data-k=r]').onclick = function(){ start(i); };
@@ -248,7 +249,7 @@
 
   var CC = { x:330, y:640 }, CR = 175, PAD = { x:255, y:1316 }, KNOB = { x:770, y:1316 };
   function twist(){ return S.loops - S.rotT; }
-  function coilHint(){ var T = twist(); if (S.loops >= LOOPS && Math.abs(T) < 0.5) return ['מצוין', true]; if (T >= 1 || S.loops >= LOOPS) return ['טכנאי ב׳: סובב את הקצה ↻', false]; return ['טכנאי א׳: עוד לולאה ↻', true]; }
+  function coilHint(){ var T = twist(); if (S.loops >= LOOPS && Math.abs(T) < 0.5) return ['מצוין', true]; if (T >= 1 || (S.loops >= LOOPS && T > 0)) return ['טכנאי ב׳: סובב את הקצה ↻', false]; return ['טכנאי א׳: עוד לולאה ↻', true]; }
   function drawCoil(){
     floor(); var T = twist(), aT = Math.abs(T), col = aT < 0.75 ? '#ffca1e' : (aT < 1.5 ? '#e8962c' : '#c9553b'), full = Math.floor(S.loops), fr = S.loops-full, i;
     var k = Math.min(1, S.loops/LOOPS), E = { x:900-(900-620)*k, y:210+(470-210)*k }, Q = { x:CC.x+CR, y:CC.y }, dx = E.x-Q.x, dy = E.y-Q.y, L = Math.hypot(dx,dy) || 1, nx = -dy/L, ny = dx/L, pts = [], wob = Math.min(26, aT*12);
@@ -272,12 +273,12 @@
     g.globalAlpha = 1; }
   function coilInput(which, d){
     if (!S || S.over) return; var T = twist();
-    if (which === 'l') { if (d <= 0) return; if (GUIDE && T >= 1) return; var b = Math.floor(S.loops); S.loops = Math.min(LOOPS, S.loops + d/360); if (Math.floor(S.loops) > b) beep(520,.07,'triangle',.07); S.lastIn = 'l'; }
+    if (which === 'l') { if (d <= 0) return; if (GUIDE && T >= 1) return; var b = Math.floor(S.loops); S.loops = Math.min(LOOPS, S.loops + d/360); if (GUIDE && S.loops >= LOOPS && S.rotT > S.loops) S.rotT = S.loops; if (Math.floor(S.loops) > b) beep(520,.07,'triangle',.07); S.lastIn = 'l'; }
     else { if (GUIDE && (d < 0 || T <= 0.02)) return; S.rotT += d/360; S.lastIn = d < 0 ? 'kw' : 'k'; }
     T = twist();
     if (T > 2.2) fail(S.lastIn === 'kw' ? 'סובבת את הקצה לכיוון הלא נכון.|מסובבים עם כיוון הלולאות, סיבוב אחד לכל לולאה.' : 'הצינור התפתל והלולאה קפצה.|אחרי כל לולאה, הטכנאי בקצה השני מסובב את הצינור סיבוב אחד.');
     else if (T < -2.2) fail('סובבת יותר מדי.|סיבוב אחד לכל לולאה, לא יותר.');
-    else if (S.loops >= LOOPS && Math.abs(T) < 0.35) win();
+    else if (S.loops >= LOOPS && Math.abs(T) < 0.5) win();
   }
 
   var WC = { x:512, y:640 };

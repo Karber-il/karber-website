@@ -418,8 +418,8 @@
   function card(msg, cb){
     var parts = String(msg).split('|'), shown = 0;
     snd.clunk(); buzz(120); stage.classList.remove('shake'); stage.classList.remove('bad'); void stage.offsetWidth; stage.classList.add('shake'); stage.classList.add('bad');
-    veil.innerHTML = ''; veil.classList.add('on'); veil.classList.add('wait');
-    setTimeout(function(){
+    veil.innerHTML = ''; veil.classList.add('on'); veil.classList.add('wait'); var epc = EPOCH;
+    setTimeout(function(){ if (epc !== EPOCH) { stage.classList.remove('bad'); veil.classList.remove('wait'); return; }
       stage.classList.remove('bad'); veil.classList.remove('wait');
       veil.innerHTML = '<div class="card"><div class="bar"></div><svg class="ico" viewBox="0 0 150 150"><path d="M75 16 L138 128 L12 128 Z" fill="#ffca1e" stroke="#3a2e22" stroke-width="7" stroke-linejoin="round"/><path d="M75 56 L75 94" stroke="#3a2e22" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="111" r="6.5" fill="#3a2e22"/></svg><p>'+parts[0]+'</p>'+(parts[1]?'<div class="fix"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5f9a4a"/><path d="M18 31 L27 40 L43 21" fill="none" stroke="#fbf6ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+parts[1]+'</span></div>':'')+'<button class="retry" aria-label="נסה שוב">'+RETRY+'<span>נסה שוב</span></button></div>';
       shown = performance.now();
@@ -427,8 +427,8 @@
     }, 700);
   }
   function winCard(title, mistakes, t0, onReplay, onNext){
-    snd.win(); buzz(60); markDone(NAV);
-    setTimeout(function(){
+    snd.win(); buzz(60); markDone(NAV); var ep = EPOCH;
+    setTimeout(function(){ if (ep !== EPOCH) return;
       var SCN = ['d1','d2','d3','d4','d5','d6','sc_ice','d8'], last = NAV >= 7;
       veil.classList.add('scene');
       veil.innerHTML = '<img class="scimg" src="assets/' + SCN[NAV] + '.jpg" alt=""><div class="scbar"><svg class="ok" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="#5f9a4a" stroke="#fbf6ec" stroke-width="7"/><path d="M45 77 L67 100 L107 54" fill="none" stroke="#fbf6ec" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><b>'+title+'</b><button data-k="r">שוב</button>'+(onNext?'<button class="n" data-k="n">'+(last?'סיום':'הבא')+'</button>':'')+'</div>';
@@ -556,16 +556,16 @@
     $('okTip').classList.toggle('on', done && !paused);
     requestAnimationFrame(loop3);
   }
-  lev.addEventListener('pointerdown', function(e){ if (veil.classList.contains('on')||F.over) return; lev.setPointerCapture(e.pointerId); F.drag = true; if (!F.touched) { F.touched = true; if (!hiss) hissOn(); } levMove(e); });
+  lev.addEventListener('pointerdown', function(e){ if (veil.classList.contains('on')||F.over) return; lev.setPointerCapture(e.pointerId); F.drag = true; F.off = null; if (!F.touched) { F.touched = true; if (!hiss) hissOn(); } levMove(e); });
   function levMove(e){
     if (!F || !F.drag) return; var p = pt(e), a = Math.atan2(LC.y-p.y, p.x-LC.x); if (a<-Math.PI/2) a = Math.PI; if (a<0) a = 0;
-    var v = 1-a/Math.PI, now = performance.now(); if (!F.hist.length) F.hist.push({t:now,v:F.v}); F.v = v; F.maxv = Math.max(F.maxv, v);
+    var v = 1-a/Math.PI, now = performance.now(); if (F.off == null) F.off = F.v - v; v = Math.max(0, Math.min(1, v + F.off)); if (!F.hist.length) F.hist.push({t:now,v:F.v}); F.v = v; F.maxv = Math.max(F.maxv, v);
     F.hist.push({t:now,v:v}); while (F.hist.length>1 && now-F.hist[0].t>450) F.hist.shift();
     if (v-F.hist[0].v > 0.42) fail3('fast');
   }
   lev.addEventListener('pointermove', levMove);
   function levUp(){
-    if (!F || !F.drag) return; F.drag = false; F.hist = [];
+    if (!F || !F.drag) return; F.drag = false;
     if (F.v<0.22) { F.v = 0;
       if (F.maxv>0.15) { if (F.dirt<=0) finish3(); else { fail3('early'); } }
     }
@@ -661,7 +661,7 @@
     var n = 0; for (var i=2;i<NP-1;i++) if (bad5(i)) n++;
     if (n>0) { H.mist++; card('נשארו קטעים מגולגלים בצינור. האוויר מאט, והקרח נזרק לא אחיד.|מושכים את כל הצינור: הלוך, עוקפים את המכונה, וחזרה.', function(){ draw5(); }); return; }
     H.over = true; snd.click(); var t0 = performance.now();
-    (function f(now){ H.flow = (now-t0)*0.35; draw5(); if (now-t0<1100) requestAnimationFrame(f); else winCard('הצינור פרוס, בלי סיבובים', H.mist, H.t0, start5, start4); })(t0);
+    var ep5 = EPOCH; (function f(now){ if (ep5 !== EPOCH) return; H.flow = (now-t0)*0.35; draw5(); if (now-t0<1100) requestAnimationFrame(f); else winCard('הצינור פרוס, בלי סיבובים', H.mist, H.t0, start5, start4); })(t0);
   }
   endHit.addEventListener('pointerup', endUp); endHit.addEventListener('pointercancel', endUp);
   function hideAll(){ ['s2','s3','s4','s5','s6','s7','s8'].forEach(function(id){ $(id).style.display = 'none'; }); engOff(); hissOff(); }
@@ -714,18 +714,18 @@
   }
   function v7move(e){
     if (!Q || !Q.drag) return; var p = pt(e), a = Math.atan2(LC7.y-p.y, p.x-LC7.x); if (a<-Math.PI/2) a = Math.PI; if (a<0) a = 0;
-    var v = 1-a/Math.PI, now = performance.now(); if (!Q.hist.length) Q.hist.push({t:now,v:Q.v}); Q.v = v;
+    var v = 1-a/Math.PI, now = performance.now(); if (Q.off == null) Q.off = Q.v - v; v = Math.max(0, Math.min(1, v + Q.off)); if (!Q.hist.length) Q.hist.push({t:now,v:Q.v}); Q.v = v;
     Q.hist.push({t:now,v:v}); while (Q.hist.length>1 && now-Q.hist[0].t>450) Q.hist.shift();
     if (v-Q.hist[0].v > 0.42) { Q.mist++; Q.drag = false; Q.hist = []; card('פתחת את ברז האוויר בבת אחת.|פותחים לאט, בתנועה רציפה.', function(){ Q.v = 0; }); }
   }
-  v7.addEventListener('pointerdown', function(e){ if (!Q || Q.air || Q.over || veil.classList.contains('on')) return; v7.setPointerCapture(e.pointerId); Q.drag = true; Q.touched = true; v7move(e); });
+  v7.addEventListener('pointerdown', function(e){ if (!Q || Q.air || Q.over || veil.classList.contains('on')) return; v7.setPointerCapture(e.pointerId); Q.drag = true; Q.touched = true; Q.off = null; v7move(e); });
   v7.addEventListener('pointermove', v7move);
-  function v7up(){ if (!Q || !Q.drag) return; Q.drag = false; Q.hist = []; if (Q.v>0.85) { Q.v = 1; Q.air = true; snd.seat(); } }
+  function v7up(){ if (!Q || !Q.drag) return; Q.drag = false; if (Q.v>0.85) { Q.v = 1; Q.air = true; snd.seat(); } }
   v7.addEventListener('pointerup', v7up); v7.addEventListener('pointercancel', v7up);
   $('pw7').addEventListener('click', function(){
     if (!Q || Q.pow || Q.over || veil.classList.contains('on')) return; Q.touched = true;
     if (!Q.air) { Q.mist++; card('הדלקת את המכונה לפני שיש אוויר.|קודם פותחים אוויר מהקומפרסור, ואז מדליקים.'); return; }
-    Q.pow = true; Q.over = true; snd.click(); buzz(40); setTimeout(function(){ winCard('יש לחץ והמכונה דולקת', Q.mist, Q.t0, start7, start8); }, 500);
+    Q.pow = true; Q.over = true; snd.click(); buzz(40); var ep7 = EPOCH; setTimeout(function(){ if (ep7 !== EPOCH) return; winCard('יש לחץ והמכונה דולקת', Q.mist, Q.t0, start7, start8); }, 500);
   });
 
   // scene 8: safety, one minute of air, ice, lid, blast
@@ -777,13 +777,13 @@
   bx.addEventListener('pointerdown', function(e){ if (!B || B.ice || B.over || veil.classList.contains('on')) return; bx.setPointerCapture(e.pointerId); var p = pt(e); B.drag = true; B.px = p.x; B.py = p.y; });
   bx.addEventListener('pointermove', function(e){ if (!B || !B.drag) return; var p = pt(e); B.px = p.x; B.py = p.y; });
   function bUp(){ if (!B || !B.drag) return; B.drag = false;
-    if (near(B.px,B.py,HOP,170)) { if (!B.purged) fail8('הכנסת קרח לפני שטיפת האוויר.|קודם אוויר בלבד, ורק אחר כך קרח.'); else { B.ice = true; snd.click(); buzz(30); } } }
+    if (near(B.px,B.py,HOP,170)) { if (!B.purged) fail8('הכנסת קרח לפני שטיפת האוויר.|קודם אוויר בלבד, ורק אחר כך קרח.'); else { B.ice = true; snd.click(); buzz(30); if (B.hold) { B.hold = false; fail8('התזת כשהמכסה פתוח.|משחררים את ההדק, סוגרים את מכסה המיכל, ורק אז מתיזים.'); } } } }
   bx.addEventListener('pointerup', bUp); bx.addEventListener('pointercancel', bUp);
   $('lidHit8').addEventListener('click', function(){ if (!B || !B.ice || B.lid || B.over || veil.classList.contains('on')) return; B.lid = true; s8.classList.add('lidc'); snd.click(); buzz(30); });
-  var NAV = 0;
+  var NAV = 0, EPOCH = 0;
   function setNav(i){ NAV = i; if (DI[i]) brief('assets/'+DI[i]+'.jpg'); try { localStorage.setItem('karberStage', JSON.stringify({ i:i, t:Date.now() })); } catch(e){} $('navC').textContent = (i+1)+'/8'; $('navP').disabled = i===0; $('navN').disabled = i===7; }
   function goNav(i){
-    if (i<0 || i>7) return; var fns = [begin1, begin2, start3, start5, start4, start6, start7, start8];
+    if (i<0 || i>7) return; EPOCH++; var fns = [begin1, begin2, start3, start5, start4, start6, start7, start8];
     KBbriefHide(); hideAll(); reset(); veil.classList.remove('on','scene'); veil.innerHTML = ''; intro.style.display = 'none'; intro.classList.remove('zoom'); introCb = null; if (B) B.over = true;
     fns[i]();
   }
@@ -791,7 +791,7 @@
   var home = $('home'), DONE = {}, music = null, muted = false;
   try { DONE = JSON.parse(localStorage.getItem('karberDone') || '{}') || {}; } catch(e){ DONE = {}; }
   function markDone(i){ DONE[i] = 1; try { localStorage.setItem('karberDone', JSON.stringify(DONE)); } catch(e){} }
-  function showHome(){
+  function showHome(){ EPOCH++;
     KBbriefHide(); hideAll(); reset(); veil.classList.remove('on','scene'); veil.innerHTML = ''; intro.style.display = 'none'; intro.classList.remove('zoom'); introCb = null; if (B) B.over = true;
     Array.prototype.forEach.call(home.querySelectorAll('.node'), function(n){ n.classList.toggle('done', !!DONE[n.getAttribute('data-i')]); });
     home.style.display = 'block'; try { localStorage.removeItem('karberStage'); } catch(e){}

@@ -65,7 +65,8 @@
 
   function stop(){ if (raf) cancelAnimationFrame(raf); raf = 0; }
   function clearVeil(){ veil.classList.remove('on','scene'); veil.innerHTML = ''; }
-  function showMenu(){
+  var EP = 0;
+  function showMenu(){ EP++;
     if (window.KBbriefHide) KBbriefHide(); stop(); clearVeil(); S = null;
     var h = ''; ST.forEach(function(s, i){ h += '<button class="lv' + (DONE[i] ? ' done' : '') + '" data-i="' + i + '" style="left:' + (i%2 ? 72 : 532) + 'px;top:' + (400 + Math.floor(i/2)*218) + 'px"><b>' + (i+1) + '</b><span>' + s.name + '</span></button>'; });
     $('fmLs').innerHTML = h;
@@ -77,7 +78,7 @@
   function entArea(){ var k = M.lenU === 'ft' ? 0.3048 : 1; if (M.shape === 'round') return Math.PI*Math.pow(M.D*k,2)/4; if (M.shape === 'area') return M.A*k*k; return M.L*k*M.W*k; }
   function areaOk(){ return Math.abs(entArea()-trueArea())/trueArea() < 0.02; }
   function cellV(i){ var s = ST[I], f = Math.sin((i+1)*12.9898 + I*7.1)*43758.5453; f -= Math.floor(f); return (S.pass === 2 ? s.v2 : s.v)*(0.85+0.3*f); }
-  function start(i){
+  function start(i){ EP++;
     I = i; var s = ST[i]; clearVeil(); stop(); $('fmMenu').style.display = 'none';
     $('fmLab').textContent = (i+1) + '/' + N + '  ' + s.name; $('fmGd').classList.toggle('on', GUIDE);
     S = { over:false, last:performance.now(), now:0, probe:{ x:940, y:360 }, drag:false, cell:-1, onT:0, read:0, pass:1, before:0, busy:0 };
@@ -86,15 +87,15 @@
     if (window.KBbrief) KBbrief({ key:'f'+i, img:'assets/'+s.img+'.jpg', n:(i+1)+' / '+N, title:s.name, sub:s.sub }, null);
   }
   function fail(msg){
-    if (!S || S.over) return; S.over = true; var p = msg.split('|'), i = I; beep(110,.22,'sawtooth',.14); try { if (navigator.vibrate) navigator.vibrate(120); } catch(e){}
-    setTimeout(function(){ if (I !== i) return; veil.classList.remove('scene');
+    if (!S || S.over) return; S.over = true; var p = msg.split('|'), i = I, ep = EP; beep(110,.22,'sawtooth',.14); try { if (navigator.vibrate) navigator.vibrate(120); } catch(e){}
+    setTimeout(function(){ if (I !== i || EP !== ep) return; veil.classList.remove('scene');
       veil.innerHTML = '<div class="card"><div class="bar"></div><svg class="ico" viewBox="0 0 150 150"><path d="M75 16 L138 128 L12 128 Z" fill="#ffca1e" stroke="#3a2e22" stroke-width="7" stroke-linejoin="round"/><path d="M75 56 L75 94" stroke="#3a2e22" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="111" r="6.5" fill="#3a2e22"/></svg><p>' + p[0] + '</p><div class="fix"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5f9a4a"/><path d="M18 31 L27 40 L43 21" fill="none" stroke="#fbf6ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + p[1] + '</span></div><button class="retry"><span>נסה שוב</span></button></div>';
       veil.classList.add('on'); veil.querySelector('button').onclick = function(){ start(i); }; }, 450);
   }
   function win(txt){
-    if (!S || S.over) return; S.over = true; var i = I, s = ST[i]; DONE[i] = 1; try { localStorage.setItem('karberFDone', JSON.stringify(DONE)); } catch(e){}
+    if (!S || S.over) return; S.over = true; var ep = EP, i = I, s = ST[i]; DONE[i] = 1; try { localStorage.setItem('karberFDone', JSON.stringify(DONE)); } catch(e){}
     [660,880,1320].forEach(function(f, k){ setTimeout(function(){ beep(f,.22,'triangle',.12); }, k*130); });
-    setTimeout(function(){ if (I !== i) return; hint.style.display = 'none'; veil.classList.add('scene');
+    setTimeout(function(){ if (I !== i || EP !== ep) return; hint.style.display = 'none'; veil.classList.add('scene');
       veil.innerHTML = '<img class="scimg" src="assets/' + s.sc + '.jpg" alt=""><div class="scbar">' + OKSVG + '<b>' + txt + '</b><button data-k="r">שוב</button>' + (i < N-1 ? '<button class="n" data-k="n">הבא</button>' : '<button class="n" data-k="m">סיום</button>') + '</div>';
       veil.classList.add('on'); veil.querySelector('[data-k=r]').onclick = function(){ start(i); };
       var nb = veil.querySelector('[data-k=n]'); if (nb) nb.onclick = function(){ start(i+1); };
@@ -116,7 +117,7 @@
       if (e && e.phase === 'dig') { e.digs[e.idx] = (e.digs[e.idx] + (up ? 1 : 9)) % 10; return; }
       if (e && e.phase === 'count') { M.count = Math.max(1, Math.min(20, M.count + (up ? 1 : -1))); return; }
       if (e) return;
-      if (up) { if (M.mode === 'vel') M.vu = (M.vu+1) % 3; else M.fu = (M.fu+1) % 3; } else { M.hold = !M.hold; M.holdV = S.read; }
+      if (up) { if (M.mode === 'vel') M.vu = (M.vu+1) % 3; else M.fu = (M.fu+1) % 3; } else { M.hold = !M.hold; M.holdV = S.read; M.holdOk = stable(); }
       return; }
     if (k === 'set') { if (M.mode === 'vel') return;
       if (!e) { if (M.mode === 'flow') M.edit = { phase:'shape' }; else if (!M.pts.length || M.done) M.edit = { phase:'count' }; return; }
@@ -146,6 +147,7 @@
     if (s.need === 'vel') {
       if (M.mode !== 'vel') return fail('המד לא במצב מהירות.|בשלב הזה מודדים מהירות אוויר במטר לשנייה.');
       if (M.vu !== 0) return fail('היחידות אינן מטר לשנייה.|לוחצים UNIT עד שמופיע m/s.');
+      if (M.hold && !M.holdOk) return fail('הקפאת קריאה שלא נמדדה על הגריל.|מצמידים את השבשבת לגריל, מחכים שהמספר יתייצב, ורק אז לוחצים HOLD.');
       if (!M.hold && !stable()) return fail('הקריאה עוד לא יציבה.|מצמידים את השבשבת לגריל ומחכים שהמספר יתייצב.');
       return win((M.hold ? M.holdV : S.read).toFixed(1) + ' מ׳ לשנייה');
     }
@@ -154,11 +156,12 @@
     if (FU[M.fu][0] !== 'CFM') return fail('היחידות אינן CFM.|לוחצים UNIT עד שמופיע CFM. כך משווים ללוחית היצרן.');
     if (!areaOk()) { var a = entArea(), t = trueArea(); return fail(a === 0 ? 'לא הוזן שטח הפתח.|בלי שטח אין ספיקה. לוחצים SET ומזינים את מידות הפתח.' : 'השטח שהוזן הוא ' + a.toFixed(2) + ' מ״ר, והפתח הוא ' + t.toFixed(2) + ' מ״ר.|ה־CFM יוצא שגוי פי ' + (a/t).toFixed(1) + '. מודדים את הפתח ומזינים במטרים.'); }
     var cfm;
-    if (s.need === 'flow') { if (!M.hold && !stable()) return fail('הקריאה עוד לא יציבה.|מצמידים את השבשבת לפתח ומחכים שהמספר יתייצב.'); cfm = (M.hold ? M.holdV : S.read)*entArea()*2118.88; return win(fmt(cfm) + ' CFM'); }
+    if (s.need === 'flow') { if (M.hold && !M.holdOk) return fail('הקפאת קריאה שלא נמדדה על הפתח.|מצמידים את השבשבת לפתח, מחכים שהמספר יתייצב, ורק אז לוחצים HOLD.'); if (!M.hold && !stable()) return fail('הקריאה עוד לא יציבה.|מצמידים את השבשבת לפתח ומחכים שהמספר יתייצב.'); cfm = (M.hold ? M.holdV : S.read)*entArea()*2118.88; return win(fmt(cfm) + ' CFM'); }
+    if (M.count !== cells()) return fail('המד מוגדר ל־' + M.count + ' נקודות, ועל הגריל ' + cells() + ' ריבועים.|מספר הנקודות במד שווה למספר הריבועים של המסקנטייפ.');
     if (!M.done) return fail('לא נמדדו כל הנקודות.|עוברים על כל הריבועים, ומצלמים רק כשמופיע הממוצע.');
     cfm = M.avg*entArea()*2118.88;
     if (s.plate) return ask(cfm, s.plate);
-    if (s.two && S.pass === 1) { S.before = cfm; S.busy = S.now; S.pass = 2; beep(700,.1,'triangle',.1); return; }
+    if (s.two && S.pass === 1) { S.before = cfm; S.busy = S.now; S.pass = 2; M.pts = []; M.used = {}; M.done = false; M.hold = false; beep(700,.1,'triangle',.1); return; }
     if (s.two) return win('לפני ' + fmt(S.before) + ' · אחרי ' + fmt(cfm) + ' CFM (+' + Math.round((cfm/S.before-1)*100) + '%)');
     win('ממוצע ' + fmt(cfm) + ' CFM');
   }
