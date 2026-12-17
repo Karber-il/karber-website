@@ -30,7 +30,7 @@
   @keyframes sway { 0%,100%{ transform:rotate(-8deg);} 50%{ transform:rotate(10deg);} }
   .pulse { animation:pulse 1.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
   @keyframes pulse { 0%,100%{ transform:scale(1); opacity:.9;} 50%{ transform:scale(1.08); opacity:.45;} }
-  .shake { animation:shake .35s linear; }
+  .shake { animation:none; }
   @keyframes shake { 0%,100%{ margin-left:0;} 20%{ margin-left:-14px;} 40%{ margin-left:14px;} 60%{ margin-left:-9px;} 80%{ margin-left:9px;} }
   #focus { position:absolute; inset:0; background:#fbf6ec; opacity:0; transform:scale(.35); transform-origin:770px 812px; pointer-events:none;
            transition:opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); touch-action:none; cursor:grab; }
@@ -111,7 +111,7 @@
   #veil.on { display:flex; }
   .card { width:760px; background:var(--paper); border:4px solid var(--ink); border-radius:36px; padding:0 48px 48px; text-align:center; overflow:hidden; }
   .card .bar { height:22px; margin:0 -48px 44px; background:var(--red); }
-  #veil.on { animation:vfade .3s ease-out; } #veil.wait { background:rgba(43,39,35,.15); }
+  #veil.on { animation:vfade .3s ease-out; } #veil.wait { background:transparent; animation:none; }
   @keyframes vfade { from { opacity:0; } }
   .card { animation:pop .32s cubic-bezier(.2,.9,.3,1.2); }
   @keyframes pop { from { transform:translateY(70px) scale(.93); opacity:0; } }
@@ -424,7 +424,7 @@
       veil.innerHTML = '<div class="card"><div class="bar"></div><svg class="ico" viewBox="0 0 150 150"><path d="M75 16 L138 128 L12 128 Z" fill="#ffca1e" stroke="#3a2e22" stroke-width="7" stroke-linejoin="round"/><path d="M75 56 L75 94" stroke="#3a2e22" stroke-width="11" stroke-linecap="round"/><circle cx="75" cy="111" r="6.5" fill="#3a2e22"/></svg><p>'+parts[0]+'</p>'+(parts[1]?'<div class="fix"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#5f9a4a"/><path d="M18 31 L27 40 L43 21" fill="none" stroke="#fbf6ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>'+parts[1]+'</span></div>':'')+'<button class="retry" aria-label="נסה שוב">'+RETRY+'<span>נסה שוב</span></button></div>';
       shown = performance.now();
       veil.querySelector('button').onclick = function(){ if (performance.now()-shown < 450) return; veil.classList.remove('on','scene'); veil.innerHTML = ''; if (cb) cb(); };
-    }, 700);
+    }, 300);
   }
   function winCard(title, mistakes, t0, onReplay, onNext){
     snd.win(); buzz(60); markDone(NAV); var ep = EPOCH;
