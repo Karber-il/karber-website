@@ -49,9 +49,25 @@
   list.addEventListener('click', function(e){ if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   list.addEventListener('wheel', function(e){ set(y + e.deltaY); e.preventDefault(); }, { passive:false });
   set(0); window.KBhubList = { set:set, max:maxY };
+  // Phone Back / iPhone edge swipe: inside a module it does nothing (the Home button leaves a stage); on the hub it behaves normally.
   try {
+    var inMod = function(){ return hub.style.display !== 'block'; };
+    var arm = function(){ if (inMod() && !(history.state && history.state.kb === 'mod')) history.pushState({ kb:'mod' }, ''); };
     history.replaceState({ kb:'hub' }, '');
-    hub.addEventListener('click', function(e){ var c = e.target.closest ? e.target.closest('.hc') : null; if (c && !c.classList.contains('soon') && !(history.state && history.state.kb === 'mod')) history.pushState({ kb:'mod' }, ''); }, false);
-    window.addEventListener('popstate', function(){ if (hub.style.display === 'block') return; ['ah','ta','hd','pk','fm'].forEach(function(k){ var b = document.getElementById(k + 'Back'); var el = document.getElementById(k); if (b && el && el.style.display === 'block') b.click(); }); if (window.KB && window.KB.home) { var hm = document.getElementById('home'); var anyS = hm && hm.style.display !== 'block'; if (anyS) window.KB.home(); } if (window.KBhub) window.KBhub(); });
+    hub.addEventListener('click', function(){ setTimeout(arm, 0); }, false);
+    setTimeout(arm, 400);
+    window.addEventListener('popstate', function(){ if (inMod()) history.pushState({ kb:'mod' }, ''); });
+  } catch (e) {}
+  // Card buttons ("נסה שוב", "הבא"): work while another finger rests on the screen, and ignore a press that began before the card appeared.
+  try {
+    var downBtn = {}, lastBtn = null, lastAt = 0;
+    var cardBtn = function(t){ var b = t && t.closest ? t.closest('button') : null; return b && b.closest('[id$="eil"]') ? b : null; };
+    document.addEventListener('pointerdown', function(e){ downBtn[e.pointerId] = cardBtn(e.target); }, true);
+    document.addEventListener('pointerup', function(e){ var b = cardBtn(document.elementFromPoint(e.clientX, e.clientY)), d = downBtn[e.pointerId]; delete downBtn[e.pointerId];
+      if (b && b === d) { lastBtn = b; lastAt = Date.now(); b.click(); } }, true);
+    document.addEventListener('pointercancel', function(e){ delete downBtn[e.pointerId]; }, true);
+    document.addEventListener('click', function(e){ if (!e.isTrusted || e.detail === 0) return; var b = cardBtn(e.target); if (!b) return;
+      if (Date.now() - lastAt < 800) { e.stopPropagation(); e.preventDefault(); return; }
+      e.stopPropagation(); e.preventDefault(); }, true);
   } catch (e) {}
 })();
