@@ -34,3 +34,9 @@
 - New page `electrical.html` (+ `en/electrical.html`): cleaning electrical panels and switchgear with dry ice. Avia: the before/after record on these jobs is photos only, so the page promises photo documentation and no measurements (no insulation-resistance or thermography claims).
 - Home page copy rewritten in plainer language on 23.12 (opening, cards, why Karber, how we work).
 - For Avia to confirm: the step "coordination with the facility" on the electrical page; the general home-page line about a report with measurements before and after.
+
+## 20. Karber design line first, Cold Jet contained (23.12.2026)
+- Hairlines added to the hero of `electrical.html` (duct rail and slot row, both end at the left frame).
+- Machine cut-outs on `cold-jet.html` get a height dimension line beside them (drawing language; the label is beside the picture, not on it).
+- Dry-ice page: the Cold Jet block with the bear is reduced to one row with a link. The bear stays on the machines page only.
+- Dry-ice page: facts band under the hero in an ice-white tone (#E4F0F5). This tone is secondary and stays on the dry-ice page only; yellow remains the brand colour.
