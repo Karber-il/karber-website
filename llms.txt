@@ -110,3 +110,14 @@ Karber היא נציג מורשה של Cold Jet בישראל למכונות ני
 ## הצהרת נגישות
 
 האתר עומד בדרישות ת"י 5568 ברמת AA. רכז נגישות: אביה ברקוביץ' (avia@karber.co.il).
+
+## English
+
+Karber is an Israeli engineering company for industrial cleaning, supervised by a materials engineer. Services: dry ice blasting (CO₂), thermal cleaning (hot water, 80°C), air handling unit and cooling coil cleaning, and cleanroom cleaning. Karber is an authorized Cold Jet representative in Israel. Service area: all of Israel.
+
+- Home: https://karber.co.il/en/
+- Dry ice blasting: https://karber.co.il/en/dry-ice
+- Thermal cleaning: https://karber.co.il/en/thermal
+- Air handling units and cooling coils: https://karber.co.il/en/ahu
+- Cleanrooms: https://karber.co.il/en/cleanroom
+- Cold Jet machines: https://karber.co.il/en/cold-jet
