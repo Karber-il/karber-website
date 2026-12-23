@@ -341,7 +341,7 @@
   
   <link rel="stylesheet" href="../fx.css">
   <noscript><style>.fx-lines path{stroke-dashoffset:0}</style></noscript>
-<style>main > section:first-child{min-height:0 !important}</style>
+<style>html[dir="rtl"] .cj-flip{transform:scaleX(-1)}</style>
 </head>
 
 <body class="bg-[#141518] text-white antialiased">
@@ -440,9 +440,13 @@
 ════════════════════════════ -->
 <main id="main-content">
 
-<section class="bg-[#0E0F11]" aria-label="Cold Jet machines in Israel">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-16 sm:pb-24">
-    <a href="dry-ice.html" class="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white mb-6"><i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i> Dry ice blasting</a>
+<section class="relative fx-hero" style="min-height:78svh;" aria-label="Cold Jet machines in Israel">
+  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 cj-flip"><img src="../images/coldjet/polar-bear.jpg" alt="" class="fx-layer" style="object-position:88% 35%" loading="eager" fetchpriority="high"></div>
+    <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(14,15,17,0.96) 0%, rgba(14,15,17,0.30) 55%, rgba(14,15,17,0.55) 100%);"></div>
+  </div>
+  <div class="fx-hero-content relative z-10 flex flex-col justify-end max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20" style="min-height:78svh; padding-top:120px;">
+    <a href="dry-ice.html" class="inline-flex items-center gap-2 text-sm text-white/80 hover:text-white mb-6 self-start"><i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i> Dry ice blasting</a>
     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-light text-white leading-[1.08] tracking-tight max-w-4xl mb-6">Cold Jet machines in Israel</h1>
     <p class="text-lg sm:text-xl text-white/80 font-light max-w-2xl leading-relaxed">Karber is an authorized Cold Jet representative in Israel. We work with these machines in the field, and match a model to the dirt, the surface and the compressed air available at the plant.</p>
   </div>
@@ -488,7 +492,7 @@
 
 <section class="py-24 lg:py-32 bg-[#1A1B1F]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="sec-head mb-12 lg:mb-16 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">What the ULTRA series includes</h2></div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12 lg:mb-16"><div class="lg:col-span-5 sec-head fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">What the ULTRA series includes</h2><p class="text-[#BDBDBD] max-w-md">Improvements in the machine core, the applicator and the controls.</p></div><div class="lg:col-span-7 fade-up flex justify-center"><img src="../images/coldjet/applicator-glove.webp" alt="The Aero2 applicator held in a gloved hand" class="w-full max-w-xl object-contain" style="max-height:420px" loading="lazy"></div></div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
       <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">Continuous feed (SureFlow)</h3><p class="text-[#BDBDBD] font-light leading-relaxed">Agitation and push mechanisms and an insulated hopper keep the ice flowing and the blast stream consistent.</p></div>
       <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">Defrost cycle</h3><p class="text-[#BDBDBD] font-light leading-relaxed">On the PCS ULTRA: the machine forces ambient air into the core for up to two minutes to clear freezing or a clog. Started from the applicator or the screen.</p></div>
@@ -550,6 +554,7 @@
 <section class="py-24 lg:py-32 bg-[#141518]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="sec-head mb-12 lg:mb-16 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">About Cold Jet</h2></div>
+    <div class="fade-up mb-14 overflow-hidden" style="aspect-ratio:21/8"><img src="../images/coldjet/iceberg.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 55%" loading="lazy"></div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
       <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">The company that invented the method</h3><p class="text-[#BDBDBD] font-light leading-relaxed">Cold Jet developed modern dry ice blast cleaning and holds the original patent on the method: US Patent 4,617,064, from 1986.</p></div>
       <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">Patents</h3><p class="text-[#BDBDBD] font-light leading-relaxed">According to Cold Jet, it holds more than 100 patents worldwide. The Particle Control System (PCS) and the nozzles of the Aero2 series are patented.</p></div>

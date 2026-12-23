@@ -76,6 +76,7 @@ def build(f):
     for a,b in [('arrow-left','arrow-right'),('chevron-left','chevron-right')]:
         t=t.replace(f'data-lucide="{a}"','data-lucide="@@"').replace(f'data-lucide="{b}"',f'data-lucide="{a}"').replace('data-lucide="@@"',f'data-lucide="{b}"')
     t=t.replace('data-lucide="arrow-up-left"','data-lucide="arrow-up-right"').replace(' style="text-align:right"','')
+    t=t.replace('linear-gradient(to left, rgba(14,15,17,0.92)','linear-gradient(to right, rgba(14,15,17,0.92)')
     t=t.replace('text-align:right;','text-align:left;').replace('#lb-prev { right: 1.25rem; }','#lb-prev { left: 1.25rem; }').replace('#lb-next { left: 1.25rem; }','#lb-next { right: 1.25rem; }')
     # asset paths one level up
     t=re.sub(r'((?:src|href|data-src|content)=")(images/|fx\.css|fx\.js|favicon|manifest|training/)',r'\1../\2',t)
