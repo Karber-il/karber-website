@@ -4,7 +4,7 @@ Run from the site folder after changing a Hebrew page:   python docs/build_en.py
 A Hebrew string that has no translation in docs/en.json is listed at the end and left in Hebrew."""
 import re, json, os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+os.sep
-FILES=['index.html','dry-ice.html','thermal.html','ahu.html','cleanroom.html','cold-jet.html']
+FILES=['index.html','dry-ice.html','thermal.html','ahu.html','cleanroom.html','cold-jet.html','electrical.html']
 HEB=re.compile(r'[\u0590-\u05FF]')
 D=json.load(open(ROOT+'docs/en.json',encoding='utf-8'))
 norm=lambda s: re.sub(r'\s+',' ',s)

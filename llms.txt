@@ -58,6 +58,7 @@ Karber היא נציג מורשה של Cold Jet בישראל למכונות ני
 ## עמודי הטכנולוגיות
 
 - ניקוי בקרח יבש: https://karber.co.il/dry-ice
+- ניקוי לוחות חשמל ומסדרי מתח בקרח יבש (תיעוד בצילום לפני ואחרי): https://karber.co.il/electrical
 - ניקוי תרמי: https://karber.co.il/thermal
 - יחידות טיפול באוויר וסוללות קירור: https://karber.co.il/ahu
 - חדרים נקיים: https://karber.co.il/cleanroom
@@ -117,6 +118,7 @@ Karber is an Israeli engineering company for industrial cleaning, supervised by 
 
 - Home: https://karber.co.il/en/
 - Dry ice blasting: https://karber.co.il/en/dry-ice
+- Dry ice cleaning of electrical panels and switchgear: https://karber.co.il/en/electrical
 - Thermal cleaning: https://karber.co.il/en/thermal
 - Air handling units and cooling coils: https://karber.co.il/en/ahu
 - Cleanrooms: https://karber.co.il/en/cleanroom

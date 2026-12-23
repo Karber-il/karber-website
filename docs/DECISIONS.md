@@ -27,3 +27,10 @@
 - ניסוחים לבדיקה: צוות מוסמך לחלל מוקף ולגובה.
 - התואר המדויק מול Cold Jet ("נציג מורשה" / מפיץ): לאשר עם קרולינה.
 - טענות הנדסיות חדשות בעמוד קרח יבש ובעמוד המכונות: לאישור אביה.
+
+## 19. Electrical panels page and model comparison table (23.12.2026)
+- Ideas taken from other Cold Jet distributors (ColdBlast NL, Polar IceTech IE, Cryo Clean CL). Not copied: client logos and project counts.
+- `cold-jet.html`: comparison table of the four models, same figures as the cards.
+- New page `electrical.html` (+ `en/electrical.html`): cleaning electrical panels and switchgear with dry ice. Avia: the before/after record on these jobs is photos only, so the page promises photo documentation and no measurements (no insulation-resistance or thermography claims).
+- Home page copy rewritten in plainer language on 23.12 (opening, cards, why Karber, how we work).
+- For Avia to confirm: the step "coordination with the facility" on the electrical page; the general home-page line about a report with measurements before and after.
