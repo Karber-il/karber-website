@@ -339,6 +339,73 @@
   
   <link rel="stylesheet" href="fx.css">
   <noscript><style>.fx-lines path{stroke-dashoffset:0}</style></noscript>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "@id": "https://karber.co.il/dry-ice#service",
+   "name": "ניקוי בקרח יבש (CO₂)",
+   "serviceType": "ניקוי בקרח יבש (Dry Ice Blasting)",
+   "provider": {
+    "@id": "https://karber.co.il/#organization"
+   },
+   "areaServed": "IL",
+   "url": "https://karber.co.il/dry-ice",
+   "description": "ניקוי תעשייתי בפתיתי קרח יבש: יבש, לא מוליך חשמל ולא שוחק. ללוחות חשמל, מסדרי מתח, חוות שרתים וציוד ייצור. בפיקוח מהנדס חומרים."
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://karber.co.il/dry-ice#faq",
+   "inLanguage": "he",
+   "dateModified": "2026-12-23",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "האם ניקוי בקרח יבש פוגע במשטח?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ברוב המשטחים התעשייתיים לא: מתכת, כבלים, בידוד תקין ורכיבים. בחומרים רכים, ובצבע רופף או מתקלף, מתאימים את הלחץ ואת גודל החלקיק, ובודקים קודם על שטח קטן."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "האם נשארת פסולת אחרי הניקוי?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "הקרח היבש מתאדה לגמרי. נשאר רק הלכלוך שהוסר, והוא נאסף בשאיבה תעשייתית בסוף העבודה."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "האם אפשר לנקות לוח חשמל בקרח יבש בלי לנתק מתח?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "הקרח היבש אינו מוליך חשמל ואינו משאיר לחות, ולכן השיטה מתאימה לעבודה תחת מתח חי וללא השבתה. מהנדס מאפיין כל לוח לפני העבודה וקובע את אופן הביצוע."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "מה צריך להיות באתר כדי לבצע את העבודה?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "אנחנו מגיעים עם מכונת הקרח היבש, עם מדחס אוויר ועם הקרח עצמו. באתר נדרשים גישה לרכב ואוורור: הקרח היבש מתאדה לגז CO₂, ולכן בחללים סגורים מאווררים ומנטרים את האוויר."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "מתי קרח יבש אינו השיטה הנכונה?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "כשיש שכבות עבות של שומן רטוב או משקעים שצריך להמיס, ניקוי תרמי במים חמים יעיל יותר. לכן בוחרים את השיטה רק אחרי בדיקה של סוג הלכלוך ושל המשטח, ולפעמים משלבים בין השתיים."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 
 <body class="bg-[#141518] text-white antialiased">
@@ -362,7 +429,18 @@
     <!-- Desktop nav -->
     <nav aria-label="ניווט ראשי" class="hidden md:flex items-center gap-7">
       <a href="index.html#about"    class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">אודות</a>
-      <a href="index.html#services" class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">טכנולוגיות</a>
+      <div class="relative group" data-tech-menu>
+        <a href="index.html#services" aria-haspopup="true" class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors inline-flex items-center gap-1">טכנולוגיות <i data-lucide="chevron-down" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute right-0 top-full pt-3 z-50">
+          <div class="bg-[#1A1B1F] border border-[#35373C] py-2 min-w-[250px]">
+            <a href="dry-ice.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">ניקוי בקרח יבש (CO₂)</a>
+            <a href="thermal.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">ניקוי תרמי</a>
+            <a href="ahu.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">יחידות טיפול באוויר וסוללות קירור</a>
+            <a href="cleanroom.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">חדרים נקיים</a>
+            <a href="cold-jet.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">מכונות Cold Jet</a>
+          </div>
+        </div>
+      </div>
       <a href="index.html#solutions" class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">פתרונות</a>
       <a href="index.html#results"  class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">גלריה</a>
       <a href="index.html#why"      class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">למה KARBER</a>
@@ -395,6 +473,11 @@
     <div class="px-4 py-5 flex flex-col gap-2">
       <a href="index.html#about"    class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">אודות</a>
       <a href="index.html#services" class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">טכנולוגיות</a>
+      <a href="dry-ice.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">ניקוי בקרח יבש (CO₂)</a>
+      <a href="thermal.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">ניקוי תרמי</a>
+      <a href="ahu.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">יחידות טיפול באוויר וסוללות קירור</a>
+      <a href="cleanroom.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">חדרים נקיים</a>
+      <a href="cold-jet.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">מכונות Cold Jet</a>
       <a href="index.html#solutions" class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">פתרונות</a>
       <a href="index.html#results"  class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">גלריה</a>
       <a href="index.html#why"      class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">למה KARBER</a>
@@ -447,7 +530,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
     <div class="lg:col-span-6 sec-head fade-up">
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">איך זה עובד</h2>
-      <p class="text-[#BDBDBD] leading-relaxed mt-6">טכנולוגיית ניקוי מיוחדת המאיצה פתיתי קרח יבש במהירות אל המשטח. הפתיתים פוגעים בטמפ' של 78.5°C-, הלכלוך מתכווץ, נסדק, והקרח מתאדה מיידית ומנתק אותו (קופץ ממצב מוצק לגז ללא שלב נוזלי — סובלימציה) — בלי שאריות ובלי פגיעה במשטח המנוקה. ברשותנו מכונה מתקדמת מתוצרת Cold Jet, היצרן המוביל בעולם בתחום הקרח יבש.</p>
+      <p class="text-[#BDBDBD] leading-relaxed mt-6">טכנולוגיית ניקוי מיוחדת המאיצה פתיתי קרח יבש במהירות אל המשטח. הפתיתים פוגעים בטמפ' של 78.5°C-, הלכלוך מתכווץ, נסדק, והקרח מתאדה מיידית ומנתק אותו (קופץ ממצב מוצק לגז ללא שלב נוזלי — סובלימציה) — בלי שאריות ובלי פגיעה במשטח המנוקה. קרבר היא נציג מורשה של Cold Jet בישראל, ועובדת עם המכונות שלה בשטח. <a href="cold-jet.html" class="text-white underline underline-offset-4 hover:text-[#FFCA1E]">למכונות Cold Jet</a></p>
     </div>
     <div class="lg:col-span-6 fade-up delay-2">
       <ul class="border-b border-[#5A5A5A]">
@@ -460,7 +543,40 @@
   </div>
 </section>
 
+<section id="mechanisms" class="py-24 lg:py-32 bg-[#1A1B1F]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="sec-head mb-12 lg:mb-16 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">שלושה מנגנונים בפגיעה אחת</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">פגיעה</h3><p class="text-[#BDBDBD] font-light leading-relaxed">אוויר דחוס מאיץ את פתיתי הקרח היבש דרך הנחיר. הפגיעה במשטח שוברת את האחיזה בין הלכלוך לבין המשטח.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">קור</h3><p class="text-[#BDBDBD] font-light leading-relaxed">הפתיתים פוגעים בטמפרטורה של 78.5°C-. שכבת הלכלוך מתקררת מהר, מתכווצת ונסדקת, והאחיזה שלה במשטח נחלשת.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">התאדות</h3><p class="text-[#BDBDBD] font-light leading-relaxed">בפגיעה הקרח היבש הופך ישר ממוצק לגז (סובלימציה). הגז מתפשט מתחת לשכבת הלכלוך ומרים אותה מהמשטח. לא נשארים מים ולא חומר ניקוי.</p></div>
+    </div>
+  </div>
+</section>
+<section class="py-24 lg:py-32 bg-[#141518]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="sec-head mb-12 lg:mb-16 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">מה מקבלים</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">יבש</h3><p class="text-[#BDBDBD] font-light leading-relaxed">אין מים ואין זמן ייבוש. מתאים לציוד שאסור להרטיב: לוחות חשמל, מנועים, בקרים וחיווט.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">לא מוליך חשמל</h3><p class="text-[#BDBDBD] font-light leading-relaxed">הקרח היבש אינו מוליך ואינו משאיר לחות. לכן השיטה מתאימה לארונות חשמל, ללוחות פיקוד ולמסדרי מתח.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">לא שוחק</h3><p class="text-[#BDBDBD] font-light leading-relaxed">הפתיתים רכים ומתאדים בפגיעה. המשטח עצמו, המידות שלו והסימונים שעליו נשארים כפי שהיו.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">בלי פסולת משנית</h3><p class="text-[#BDBDBD] font-light leading-relaxed">הקרח מתאדה, ונשאר רק הלכלוך שהוסר. אותו אוספים בשאיבה. אין מים מזוהמים ואין חומר התזה לפינוי.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">ניקוי במקום</h3><p class="text-[#BDBDBD] font-light leading-relaxed">ברוב המקרים מנקים את הציוד במקומו, בלי לפרק אותו ובלי להעביר אותו.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">בלי כימיקלים</h3><p class="text-[#BDBDBD] font-light leading-relaxed">אין ממיסים ואין חומרי ניקוי, ולכן אין שאריות כימיות על המשטח.</p></div>
+    </div>
+  </div>
+</section>
 <section class="py-24 lg:py-32 bg-[#1A1B1F]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="sec-head mb-12 lg:mb-16 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">לעומת שיטות אחרות</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">לעומת מים בלחץ</h3><p class="text-[#BDBDBD] font-light leading-relaxed">מים בלחץ מתאימים למשטחים עמידים ולשומנים כבדים. ליד חשמל, בקרים ומיסבים הם בעיה, ואחריהם צריך לנקז ולייבש. קרח יבש מנקה שם בלי להרטיב.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">לעומת ממיסים וניקוי ידני</h3><p class="text-[#BDBDBD] font-light leading-relaxed">ניקוי ידני עם ממיסים איטי, מגיע רק לאן שהיד מגיעה, ומשאיר שאריות. זרם הקרח היבש נכנס לפינות, לצלעות ולחיווט צפוף.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">לעומת שיטות שוחקות</h3><p class="text-[#BDBDBD] font-light leading-relaxed">שיטות שוחקות מסירות גם חומר מהמשטח עצמו ומשאירות חומר התזה שצריך לפנות. קרח יבש מסיר את הלכלוך ומשאיר את המשטח.</p></div>
+    </div>
+  </div>
+</section>
+<section class="py-24 lg:py-32 bg-[#141518]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="sec-head mb-14 lg:mb-20 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">מהשטח</h2></div>
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
@@ -489,6 +605,20 @@
           <figcaption class="pt-3 text-sm text-[#BDBDBD] font-light">לפני / אחרי — סלילי גנרטור</figcaption>
         </figure>
     </div>
+  </div>
+</section>
+
+<section class="py-24 lg:py-32 bg-[#1A1B1F]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="sec-head mb-12 lg:mb-16 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">שאלות נפוצות על ניקוי בקרח יבש</h2></div>
+    <div class="max-w-3xl">
+      <div class="fade-up border-t border-[#5A5A5A] py-7"><h3 class="text-white font-medium text-lg sm:text-xl mb-3">האם ניקוי בקרח יבש פוגע במשטח?</h3><p class="text-[#BDBDBD] font-light leading-relaxed">ברוב המשטחים התעשייתיים לא: מתכת, כבלים, בידוד תקין ורכיבים. בחומרים רכים, ובצבע רופף או מתקלף, מתאימים את הלחץ ואת גודל החלקיק, ובודקים קודם על שטח קטן.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] py-7"><h3 class="text-white font-medium text-lg sm:text-xl mb-3">האם נשארת פסולת אחרי הניקוי?</h3><p class="text-[#BDBDBD] font-light leading-relaxed">הקרח היבש מתאדה לגמרי. נשאר רק הלכלוך שהוסר, והוא נאסף בשאיבה תעשייתית בסוף העבודה.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] py-7"><h3 class="text-white font-medium text-lg sm:text-xl mb-3">האם אפשר לנקות לוח חשמל בקרח יבש בלי לנתק מתח?</h3><p class="text-[#BDBDBD] font-light leading-relaxed">הקרח היבש אינו מוליך חשמל ואינו משאיר לחות, ולכן השיטה מתאימה לעבודה תחת מתח חי וללא השבתה. מהנדס מאפיין כל לוח לפני העבודה וקובע את אופן הביצוע.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] py-7"><h3 class="text-white font-medium text-lg sm:text-xl mb-3">מה צריך להיות באתר כדי לבצע את העבודה?</h3><p class="text-[#BDBDBD] font-light leading-relaxed">אנחנו מגיעים עם מכונת הקרח היבש, עם מדחס אוויר ועם הקרח עצמו. באתר נדרשים גישה לרכב ואוורור: הקרח היבש מתאדה לגז CO₂, ולכן בחללים סגורים מאווררים ומנטרים את האוויר.</p></div>
+      <div class="fade-up border-t border-[#5A5A5A] py-7"><h3 class="text-white font-medium text-lg sm:text-xl mb-3">מתי קרח יבש אינו השיטה הנכונה?</h3><p class="text-[#BDBDBD] font-light leading-relaxed">כשיש שכבות עבות של שומן רטוב או משקעים שצריך להמיס, ניקוי תרמי במים חמים יעיל יותר. לכן בוחרים את השיטה רק אחרי בדיקה של סוג הלכלוך ושל המשטח, ולפעמים משלבים בין השתיים.</p></div>
+    </div>
+    <p class="mt-10 text-sm text-[#8c8c8c]">עודכן: דצמבר 2026</p>
   </div>
 </section>
 
@@ -558,6 +688,11 @@
         <ul class="space-y-3">
           <li><a href="index.html#about"    class="text-white/55 text-sm hover:text-white transition-colors">אודות</a></li>
           <li><a href="index.html#services" class="text-white/55 text-sm hover:text-white transition-colors">טכנולוגיות</a></li>
+          <li><a href="dry-ice.html" class="text-white/55 text-sm hover:text-white transition-colors">ניקוי בקרח יבש (CO₂)</a></li>
+          <li><a href="thermal.html" class="text-white/55 text-sm hover:text-white transition-colors">ניקוי תרמי</a></li>
+          <li><a href="ahu.html" class="text-white/55 text-sm hover:text-white transition-colors">יחידות טיפול באוויר וסוללות קירור</a></li>
+          <li><a href="cleanroom.html" class="text-white/55 text-sm hover:text-white transition-colors">חדרים נקיים</a></li>
+          <li><a href="cold-jet.html" class="text-white/55 text-sm hover:text-white transition-colors">מכונות Cold Jet</a></li>
           <li><a href="index.html#solutions" class="text-white/55 text-sm hover:text-white transition-colors">פתרונות</a></li>
           <li><a href="index.html#results"  class="text-white/55 text-sm hover:text-white transition-colors">גלריה</a></li>
           <li><a href="index.html#why"      class="text-white/55 text-sm hover:text-white transition-colors">למה KARBER</a></li>

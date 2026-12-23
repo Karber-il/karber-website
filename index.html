@@ -667,7 +667,18 @@
     <!-- Desktop nav -->
     <nav aria-label="ניווט ראשי" class="hidden md:flex items-center gap-7">
       <a href="#about"    class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">אודות</a>
-      <a href="#services" class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">טכנולוגיות</a>
+      <div class="relative group" data-tech-menu>
+        <a href="#services" aria-haspopup="true" class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors inline-flex items-center gap-1">טכנולוגיות <i data-lucide="chevron-down" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute right-0 top-full pt-3 z-50">
+          <div class="bg-[#1A1B1F] border border-[#35373C] py-2 min-w-[250px]">
+            <a href="dry-ice.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">ניקוי בקרח יבש (CO₂)</a>
+            <a href="thermal.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">ניקוי תרמי</a>
+            <a href="ahu.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">יחידות טיפול באוויר וסוללות קירור</a>
+            <a href="cleanroom.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">חדרים נקיים</a>
+            <a href="cold-jet.html" class="block px-5 py-2.5 text-sm text-[#BDBDBD] hover:text-white hover:bg-[#2A2C30] transition-colors whitespace-nowrap">מכונות Cold Jet</a>
+          </div>
+        </div>
+      </div>
       <a href="#solutions" class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">פתרונות</a>
       <a href="#results"  class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">גלריה</a>
       <a href="#why"      class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">למה KARBER</a>
@@ -700,6 +711,11 @@
     <div class="px-4 py-5 flex flex-col gap-2">
       <a href="#about"    class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">אודות</a>
       <a href="#services" class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">טכנולוגיות</a>
+      <a href="dry-ice.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">ניקוי בקרח יבש (CO₂)</a>
+      <a href="thermal.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">ניקוי תרמי</a>
+      <a href="ahu.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">יחידות טיפול באוויר וסוללות קירור</a>
+      <a href="cleanroom.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">חדרים נקיים</a>
+      <a href="cold-jet.html" class="mob-link py-2 pr-8 pl-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">מכונות Cold Jet</a>
       <a href="#solutions" class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">פתרונות</a>
       <a href="#results"  class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">גלריה</a>
       <a href="#why"      class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">למה KARBER</a>
@@ -1602,6 +1618,11 @@
         <ul class="space-y-3">
           <li><a href="#about"    class="text-white/55 text-sm hover:text-white transition-colors">אודות</a></li>
           <li><a href="#services" class="text-white/55 text-sm hover:text-white transition-colors">טכנולוגיות</a></li>
+          <li><a href="dry-ice.html" class="text-white/55 text-sm hover:text-white transition-colors">ניקוי בקרח יבש (CO₂)</a></li>
+          <li><a href="thermal.html" class="text-white/55 text-sm hover:text-white transition-colors">ניקוי תרמי</a></li>
+          <li><a href="ahu.html" class="text-white/55 text-sm hover:text-white transition-colors">יחידות טיפול באוויר וסוללות קירור</a></li>
+          <li><a href="cleanroom.html" class="text-white/55 text-sm hover:text-white transition-colors">חדרים נקיים</a></li>
+          <li><a href="cold-jet.html" class="text-white/55 text-sm hover:text-white transition-colors">מכונות Cold Jet</a></li>
           <li><a href="#solutions" class="text-white/55 text-sm hover:text-white transition-colors">פתרונות</a></li>
           <li><a href="#results"  class="text-white/55 text-sm hover:text-white transition-colors">גלריה</a></li>
           <li><a href="#why"      class="text-white/55 text-sm hover:text-white transition-colors">למה KARBER</a></li>
