@@ -40,3 +40,19 @@
 - Machine cut-outs on `cold-jet.html` get a height dimension line beside them (drawing language; the label is beside the picture, not on it).
 - Dry-ice page: the Cold Jet block with the bear is reduced to one row with a link. The bear stays on the machines page only.
 - Dry-ice page: facts band under the hero in an ice-white tone (#E4F0F5). This tone is secondary and stays on the dry-ice page only; yellow remains the brand colour.
+
+## 21. Structure lines that draw themselves (23.12.2026)
+- In `fx.css` + `fx.js`, for every page: the yellow bar above a heading draws in; the rule above each card and list row draws in the reading direction, one after the other; a faint vertical rule appears in the middle of the gap between cards in the same row (`.fx-col`, set by `fx.js`, re-measured on resize). On a phone, where cards stack, there are no vertical rules.
+- These lines are off the photos. The rule for photos stays: few and quiet.
+- Machines page: the height dimension lines open from the middle.
+- Bug fixed: `cold-jet.html` had no lightbox elements, so the page script stopped and nothing below the hero appeared on scroll (Hebrew and English). The lightbox markup was added. Check added to the routine: scroll every page to the end and compare the number of `.fade-up` blocks with the number that became visible, and listen for page errors, not only console errors.
+
+## 22. Cold Jet logo (23.12.2026)
+- Shown in two places only: "About Cold Jet" on the machines page and the Cold Jet row on the dry-ice page. Always on a white plate, original colours, not recoloured.
+- The file Avia sent comes from a logo site, not from Cold Jet. To replace with the official file from Brandfolder (a version for dark backgrounds, if there is one) and to confirm the usage rules with Karolina.
+
+## 23. About page for people and for AI tools (23.12.2026)
+- New page `about.html` (+ `en/about.html`): plain facts (name, field, founded 2026, service area, hours, Cold Jet representation, contact), who supervises the work, what Karber does with a link to each page, and four questions with FAQ data. All facts were already public on the site, in the structured data or in `llms.txt`.
+- The "אודות" link in the menu, mobile menu and footer of every page now opens this page (before: the about block on the home page).
+- Not on the page, waiting for Avia: the registered company name, the second founder, the year Avia started in the field.
+- Outside the site (Avia): ask Cold Jet to list Karber on its distributors page; fix the LinkedIn company tagline; add the LinkedIn URL to `sameAs`.

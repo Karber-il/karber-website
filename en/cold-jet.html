@@ -341,7 +341,7 @@
   
   <link rel="stylesheet" href="../fx.css">
   <noscript><style>.fx-lines path{stroke-dashoffset:0}</style></noscript>
-<style>html[dir="rtl"] .cj-flip{transform:scaleX(-1)}.cj-dim{position:absolute;top:0;bottom:0;left:-22px;width:9px;border-left:1px solid #6a6c70;border-top:1px solid #6a6c70;border-bottom:1px solid #6a6c70;border-left-width:0}.cj-dim::before{content:"";position:absolute;top:0;bottom:0;left:4px;width:1px;background:#6a6c70}.cj-dim span{position:absolute;top:50%;left:4px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:11px;letter-spacing:.06em;color:#BDBDBD;background:#1A1B1F;padding:0 8px}</style>
+<style>html[dir="rtl"] .cj-flip{transform:scaleX(-1)}.cj-dim{position:absolute;top:0;bottom:0;left:-22px;width:9px;border-left:1px solid #6a6c70;border-top:1px solid #6a6c70;border-bottom:1px solid #6a6c70;border-left-width:0}.cj-dim::before{content:"";position:absolute;top:0;bottom:0;left:4px;width:1px;background:#6a6c70}.cj-dim{clip-path:inset(50% -60px);transition:clip-path 1.3s cubic-bezier(.45,.05,.25,1) .5s}.fade-up.visible .cj-dim,body.pause-animations .cj-dim{clip-path:inset(0 -60px)}@media (prefers-reduced-motion:reduce){.cj-dim{clip-path:none;transition:none}}.cj-dim span{position:absolute;top:50%;left:4px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:11px;letter-spacing:.06em;color:#BDBDBD;background:#1A1B1F;padding:0 8px}</style>
 </head>
 
 <body class="bg-[#141518] text-white antialiased">
@@ -364,7 +364,7 @@
 
     <!-- Desktop nav -->
     <nav aria-label="Main navigation" class="hidden md:flex items-center gap-7">
-      <a href="index.html#about"    class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">About</a>
+      <a href="about.html"    class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors">About</a>
       <div class="relative group" data-tech-menu>
         <a href="index.html#services" aria-haspopup="true" class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors inline-flex items-center gap-1">Technologies <i data-lucide="chevron-down" class="w-3.5 h-3.5" aria-hidden="true"></i></a>
         <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-150 absolute left-0 top-full pt-3 z-50">
@@ -406,7 +406,7 @@
        aria-label="Mobile navigation"
        class="md:hidden border-t border-[#35373C] bg-[#141518]">
     <div class="px-4 py-5 flex flex-col gap-2">
-      <a href="index.html#about"    class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">About</a>
+      <a href="about.html"    class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">About</a>
       <a href="index.html#services" class="mob-link py-2.5 px-3 text-sm font-medium text-[#BDBDBD] rounded-none hover:bg-[#2A2C30]">Technologies</a>
       <a href="dry-ice.html" class="mob-link py-2 pl-8 pr-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">Dry ice blasting (CO₂)</a>
       <a href="thermal.html" class="mob-link py-2 pl-8 pr-3 text-sm text-[#9a9a9a] rounded-none hover:bg-[#2A2C30]">Thermal cleaning</a>
@@ -562,7 +562,7 @@
 
 <section class="py-24 lg:py-32 bg-[#141518]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="sec-head mb-12 lg:mb-16 fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">About Cold Jet</h2></div>
+    <div class="mb-12 lg:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-8"><div class="sec-head fade-up"><h2 class="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-4">About Cold Jet</h2></div><div class="fade-up bg-white px-7 py-5 self-start md:self-auto flex-shrink-0"><img src="../images/coldjet/coldjet-logo.webp" alt="Cold Jet logo" width="900" height="224" class="block h-12 sm:h-14 w-auto" loading="lazy"></div></div>
     <div class="fade-up mb-14 overflow-hidden" style="aspect-ratio:21/8"><img src="../images/coldjet/iceberg.jpg" alt="" class="w-full h-full object-cover" style="object-position:50% 55%" loading="lazy"></div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10">
       <div class="fade-up border-t border-[#5A5A5A] pt-6"><h3 class="text-white font-light text-2xl mb-3">The company that invented the method</h3><p class="text-[#BDBDBD] font-light leading-relaxed">Cold Jet developed modern dry ice blast cleaning and holds the original patent on the method: US Patent 4,617,064, from 1986.</p></div>
@@ -595,6 +595,19 @@
   </div>
 </section>
 
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image view">
+  <button id="lightbox-close" aria-label="Close view">
+    <i data-lucide="x" class="w-6 h-6" aria-hidden="true"></i>
+  </button>
+  <button id="lb-prev" class="lb-nav" aria-label="Previous image">
+    <i data-lucide="chevron-left" class="w-6 h-6" aria-hidden="true"></i>
+  </button>
+  <img id="lightbox-img" src="" alt="">
+  <button id="lb-next" class="lb-nav" aria-label="Next image">
+    <i data-lucide="chevron-right" class="w-6 h-6" aria-hidden="true"></i>
+  </button>
+</div>
+
 </main><!-- end #main-content -->
 
 
@@ -619,7 +632,7 @@
       <!-- Nav (no heading) -->
       <nav aria-label="Footer navigation">
         <ul class="space-y-3">
-          <li><a href="index.html#about"    class="text-white/55 text-sm hover:text-white transition-colors">About</a></li>
+          <li><a href="about.html"    class="text-white/55 text-sm hover:text-white transition-colors">About</a></li>
           <li><a href="index.html#services" class="text-white/55 text-sm hover:text-white transition-colors">Technologies</a></li>
           <li><a href="dry-ice.html" class="text-white/55 text-sm hover:text-white transition-colors">Dry ice blasting (CO₂)</a></li>
           <li><a href="thermal.html" class="text-white/55 text-sm hover:text-white transition-colors">Thermal cleaning</a></li>

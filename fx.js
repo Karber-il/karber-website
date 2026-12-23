@@ -152,6 +152,29 @@
     });
   }
 
+  // Column rules: mark every card that is not first in its row (.fx-col) and tell the
+  // CSS where the middle of the gap is. Re-measured on resize, because the grids reflow.
+  function markCols() {
+    var seen = [];
+    document.querySelectorAll('.fade-up.border-t').forEach(function (el) {
+      var p = el.parentElement; if (!p || seen.indexOf(p) !== -1) return; seen.push(p);
+      var cs = window.getComputedStyle(p); if (cs.display !== 'grid') return;
+      var gap = parseFloat(cs.columnGap) || 0;
+      var kids = [].filter.call(p.children, function (k) { return k.classList.contains('fade-up') && k.classList.contains('border-t'); });
+      var rtl = cs.direction === 'rtl', rowTop = null, i = 0;
+      kids.forEach(function (k) {
+        var r = k.getBoundingClientRect();
+        if (rowTop === null || Math.abs(r.top - rowTop) > 4) { rowTop = r.top; i = 0; } else { i++; }
+        k.classList.toggle('fx-col', i > 0 && gap > 0);
+        k.style.setProperty('--fx-i', i);
+        k.style.setProperty('--fx-half', (gap / 2) + 'px');
+      });
+    });
+  }
+  markCols();
+  window.addEventListener('resize', markCols);
+  window.addEventListener('load', markCols);
+
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
   queue();
