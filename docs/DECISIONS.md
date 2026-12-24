@@ -70,3 +70,8 @@
 ## 25. Cold Jet logo for dark backgrounds, and "American company" (24.12.2026)
 - The white plate is gone everywhere. The logo is now Cold Jet's own version for dark backgrounds (white mark, green tagline), taken as vector from the cover of the Aero2 ULTRA Product Book: `images/coldjet/coldjet-logo-dark.svg`. Not redrawn and not recoloured. `coldjet-logo.webp` is no longer used. Replaces decision 22.
 - Text says that Cold Jet is an American company (Loveland, Ohio): home hero, home Cold Jet section, dry-ice row, llms.txt. Do not write "made in USA": Cold Jet manufactures in the USA, Denmark and Poland (coldjet.com/about-cold-jet), and the machine Karber ordered ships from Poland.
+
+## 26. Cold Jet in the top menu (24.12.2026)
+- "Cold Jet" is an item of its own in the top menu (white; yellow on its own page) and in the phone menu, on every page, and opens the machines page. It is no longer inside the Technologies dropdown.
+- Below 1200px the menu button replaces the full menu, which did not fit there (`fx.css`).
+- Fixed: the open phone menu was cut at 480px and hid the FAQ, language and contact items.
