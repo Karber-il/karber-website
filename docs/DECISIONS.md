@@ -81,3 +81,11 @@
 - Hero title is now "קרבר | ניקוי תעשייתי" (replaces the 9.12 decision to keep KARBER in Latin letters there).
 - Changed from the document: "אין פסולת" -> "אין פסולת נוספת" (the removed dirt remains); "לפי התקנים" -> "לפי יעדי התקן"; "פרוטוקול ניקיון" -> "פרוטוקול ניקוי"; TEC1200 "עד 70% יותר, לפי Cold Jet"; 80°C kept.
 - Reports: the general text says the report documents the condition before and after (electrical jobs are photos only). Chillers: cooling performance is measured. "Power consumption measurement" is not promised until Avia confirms it is measured.
+
+## 28. Calmer page, by the Audi reference (24.12.2026)
+- Avia: the page felt aggressive, out of proportion and crowded. Measured audi.com/en at his window size (about 1288x690): largest heading 36px, section heading 28px, text 16px, no text over the pictures, one short text and one link per block. Ours were 96 / 48.
+- New sizes on every page: home title 48, page titles 48, section headings 36, card titles 20, figures 40. On a phone 32 / 30 / 24.
+- Hero: title, one line, one button, one text link; the Cold Jet stamp sits alone on the other side. The phone number left the hero (it is in the phone menu, contact section and footer).
+- Cold Jet section: shorter heading, two lines of text instead of five.
+- Top bar: "Why", "Process" and "FAQ" moved out (they are in the phone menu and the footer).
+- Always check new work at 1288x690 as well as at 1440, 1920 and phone.

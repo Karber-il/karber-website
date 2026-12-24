@@ -295,18 +295,27 @@ body.pause-animations .fade-up li.border-t::before, body.pause-animations .fade-
 @media (min-width: 1024px) {
   .cj-scene { display: none; }
   .cj-scene-wide { display: block; position: absolute; inset: 0; pointer-events: none;
-    background: url('images/coldjet/aero2-scene-rtl.webp') no-repeat left top / min(128vw, 1900px) auto; }
+    background: url('images/coldjet/aero2-scene-rtl.webp') no-repeat left top / min(112vw, 1700px) auto; }
   html[dir="ltr"] .cj-scene-wide { background-image: url('images/coldjet/aero2-scene-ltr.webp'); background-position: right top; }
 }
 
-/* ── Top menu: "Cold Jet" stands out in white; below 1200px the full menu does not fit,
+/* ── Top menu: "Cold Jet" stands out in white; below 1024px the full menu does not fit,
       so the menu button takes over (before: from 768px, where the items wrapped) ── */
 #site-header nav a.nav-cj { color: #fff !important; }
 #site-header nav a.nav-cj:hover, #site-header nav a.nav-cj[aria-current="page"] { color: #FFCA1E !important; }
-@media (min-width: 768px) and (max-width: 1199px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   #site-header nav { display: none !important; }
   #site-header #hamburger, #site-header #mobile-menu { display: block !important; }
 }
 /* The open phone menu was cut at 480px and hid its last items: full height, scrolls inside */
 #site-header #mobile-menu.open { max-height: calc(100vh - 73px); max-height: calc(100svh - 73px); overflow-y: auto; overscroll-behavior: contain; }
 #site-header #mobile-menu > div { gap: 0; }
+
+/* ── Calm type (24.12.2026): sizes follow the Audi reference; headings break in even lines ── */
+h1, h2 { text-wrap: balance; }
+.sec-head p { font-size: 1.0625rem !important; }
+.sec-head::before { height: 2px !important; width: 40px !important; margin-bottom: 22px !important; }
+@media (min-width: 1024px) { #site-header nav a { font-size: .9375rem !important; } }
+p { text-wrap: pretty; }
+/* the figures start below the machines at any window width */
+@media (min-width: 1024px) { .cj-row { min-height: calc(min(112vw, 1700px) * .36 - 9rem); } }
