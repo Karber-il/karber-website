@@ -319,3 +319,12 @@ h1, h2 { text-wrap: balance; }
 p { text-wrap: pretty; }
 /* the figures start below the machines at any window width */
 @media (min-width: 1024px) { .cj-row { min-height: calc(min(112vw, 1700px) * .36 - 9rem); } }
+/* floating buttons: small, and on a desktop inside the page margin, so they never sit on text */
+a.fixed.bottom-6.rounded-full { width: 44px !important; height: 44px !important; bottom: 14px !important; }
+a.fixed.bottom-6.rounded-full svg { width: 20px; height: 20px; }
+#a11y-widget { bottom: 14px !important; }
+#a11y-btn { width: 44px !important; height: 44px !important; }
+html[dir="rtl"] a.fixed.bottom-6.rounded-full { left: 10px !important; }
+html[dir="rtl"] #a11y-widget { right: 10px !important; }
+html[dir="ltr"] a.fixed.bottom-6.rounded-full { right: 10px !important; }
+html[dir="ltr"] #a11y-widget { left: 10px !important; }
