@@ -75,3 +75,9 @@
 - "Cold Jet" is an item of its own in the top menu (white; yellow on its own page) and in the phone menu, on every page, and opens the machines page. It is no longer inside the Technologies dropdown.
 - Below 1200px the menu button replaces the full menu, which did not fit there (`fx.css`).
 - Fixed: the open phone menu was cut at 480px and hid the FAQ, language and contact items.
+
+## 27. Copy document from Avia (24.12.2026)
+- Applied to the home page, `dry-ice`, `thermal` and `cold-jet`: short sentences, one per line; fewer repeats of "התאמה", "התערבות", "ייעודי". The remaining home cards were brought to the same style.
+- Hero title is now "קרבר | ניקוי תעשייתי" (replaces the 9.12 decision to keep KARBER in Latin letters there).
+- Changed from the document: "אין פסולת" -> "אין פסולת נוספת" (the removed dirt remains); "לפי התקנים" -> "לפי יעדי התקן"; "פרוטוקול ניקיון" -> "פרוטוקול ניקוי"; TEC1200 "עד 70% יותר, לפי Cold Jet"; 80°C kept.
+- Reports: the general text says the report documents the condition before and after (electrical jobs are photos only). Chillers: cooling performance is measured. "Power consumption measurement" is not promised until Avia confirms it is measured.
