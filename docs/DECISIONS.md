@@ -64,3 +64,4 @@
 - Footer of every page: small logo plate with the same line.
 - Machines page: patents updated from "more than 100" (catalog) to "more than 250" (Cold Jet site).
 - Still not written anywhere: "exclusive". The exact title is waiting for Karolina.
+- 24.12 (later), Avia: the picture in the home Cold Jet section is the machines, not the bear, so that it is clear the technology is the advanced machine and not the dry ice itself. Picture: the two Aero2 ULTRA machines from the cover of the Aero2 ULTRA Product Book (`images/coldjet/aero2-ultra-pair.jpg`, the cover image without its text). The text of the section says the same. The bear stays on the machines page.
