@@ -66,3 +66,7 @@
 - Still not written anywhere: "exclusive". The exact title is waiting for Karolina.
 - 24.12 (later), Avia: the picture in the home Cold Jet section is the machines, not the bear, so that it is clear the technology is the advanced machine and not the dry ice itself. Picture: the two Aero2 ULTRA machines from the cover of the Aero2 ULTRA Product Book (`images/coldjet/aero2-ultra-pair.jpg`, the cover image without its text). The text of the section says the same. The bear stays on the machines page.
 - 24.12, Avia: the machines picture has no frame. It fades into the section background and its smoke carries on, faintly, under the text. Desktop: `aero2-scene-rtl.webp` (Hebrew) / `aero2-scene-ltr.webp` (English) as a layer behind the section; phone and tablet: `aero2-ultra-pair-wide.jpg` in the flow with soft top and bottom. Styles in `fx.css` (`.cj-scene*`).
+
+## 25. Cold Jet logo for dark backgrounds, and "American company" (24.12.2026)
+- The white plate is gone everywhere. The logo is now Cold Jet's own version for dark backgrounds (white mark, green tagline), taken as vector from the cover of the Aero2 ULTRA Product Book: `images/coldjet/coldjet-logo-dark.svg`. Not redrawn and not recoloured. `coldjet-logo.webp` is no longer used. Replaces decision 22.
+- Text says that Cold Jet is an American company (Loveland, Ohio): home hero, home Cold Jet section, dry-ice row, llms.txt. Do not write "made in USA": Cold Jet manufactures in the USA, Denmark and Poland (coldjet.com/about-cold-jet), and the machine Karber ordered ships from Poland.
