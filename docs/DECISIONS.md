@@ -90,3 +90,4 @@
 - Top bar: "Why", "Process" and "FAQ" moved out (they are in the phone menu and the footer).
 - Always check new work at 1288x690 as well as at 1440, 1920 and phone.
 - Second pass, same day: technology photos 3:2 (were 4:3 and filled the window), card titles 24, section padding 96 (was 128), floating buttons 44px inside the page margin, footer links in two columns. Lines removed from the AHU photo (they followed nothing in the picture) and two of the five on the cleanroom photo.
+- Avia did not find the language option on the phone (it was only inside the menu). It is now a button in the top bar on every page, "English" / "עברית", next to the menu button.

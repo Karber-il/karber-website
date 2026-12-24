@@ -63,7 +63,10 @@ def build(f):
     he=re.sub(r'\s*<a [^>]*data-lang-switch[^>]*>.*?</a>','',he,flags=re.S)
     sw=lang_link('en/'+f,'EN','English version','en')
     he=re.sub(r'(\n\s*)(<a href="(?:index\.html)?#contact"\s+class="bg-\[#FFCA1E\] text-\[#1A1A1A\] text-sm font-bold px-5)',lambda m:m.group(1)+sw+m.group(1)+m.group(2),he,count=1)
-    he=re.sub(r'(\n\s*)(<div class="border-t border-\[#35373C\] mt-2 pt-4 flex flex-col gap-3">)',lambda m:m.group(1)+sw.replace('border border-[#35373C] px-2.5 py-1','mob-link py-2.5 px-3 self-start')+m.group(1)+m.group(2),he,count=1)
+    he=re.sub(r'(\n\s*)(<div class="border-t border-\[#35373C\] mt-2 pt-4 flex flex-col gap-3">)',lambda m:m.group(1)+sw.replace('border border-[#35373C] px-2.5 py-1','mob-link py-2.5 px-3 self-start').replace('>EN<','>English<')+m.group(1)+m.group(2),he,count=1)
+    # phone: the switch is always visible in the top bar, next to the menu button
+    bar=sw.replace('class="text-sm font-medium text-[#BDBDBD] hover:text-white transition-colors border border-[#35373C] px-2.5 py-1">EN','class="lang-bar text-sm font-medium text-white">English')
+    he=re.sub(r'(\n\s*)(<!-- Hamburger -->)',lambda m:m.group(1)+bar+m.group(1)+m.group(2),he,count=1)
     open(ROOT+f,'w',encoding='utf-8').write(he)
     # --- English page ---
     t=he
@@ -89,6 +92,7 @@ def build(f):
     # language switch points back to Hebrew
     t=re.sub(r'<a href="en/[^"]*" hreflang="en" lang="en" aria-label="English version"','<a href="../'+f+'" hreflang="he" lang="he" aria-label="גרסה בעברית"',t)
     t=re.sub(r'(data-lang-switch[^>]*>)EN</a>',r'\1עב</a>',t)
+    t=re.sub(r'(data-lang-switch[^>]*>)English</a>',r'\1עברית</a>',t)
     os.makedirs(ROOT+'en',exist_ok=True)
     open(ROOT+'en/'+f,'w',encoding='utf-8').write(t)
 for f in FILES: build(f)

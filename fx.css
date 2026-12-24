@@ -328,3 +328,9 @@ html[dir="rtl"] a.fixed.bottom-6.rounded-full { left: 10px !important; }
 html[dir="rtl"] #a11y-widget { right: 10px !important; }
 html[dir="ltr"] a.fixed.bottom-6.rounded-full { right: 10px !important; }
 html[dir="ltr"] #a11y-widget { left: 10px !important; }
+
+/* Language switch in the top bar on phone and tablet, next to the menu button (from the size where the full menu shows, that menu has its own) */
+#site-header .lang-bar { display: none; }
+@media (max-width: 1023.98px) {
+  #site-header .lang-bar { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; margin-inline-start: auto; margin-inline-end: 8px; border: 1px solid #5A5A5A; }
+}
