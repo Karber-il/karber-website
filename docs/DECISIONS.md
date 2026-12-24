@@ -56,3 +56,11 @@
 - The "אודות" link in the menu, mobile menu and footer of every page now opens this page (before: the about block on the home page).
 - Not on the page, waiting for Avia: the registered company name, the second founder, the year Avia started in the field.
 - Outside the site (Avia): ask Cold Jet to list Karber on its distributors page; fix the LinkedIn company tagline; add the LinkedIn URL to `sameAs`.
+
+## 24. Cold Jet as the stamp on the home page (24.12.2026)
+- Avia: the point of going with Cold Jet is the stamp it gives Karber, and the home page did not show it enough. This replaces the part of decisions 18, 20 and 22 that kept Cold Jet off the home page.
+- Home hero: Cold Jet logo on a white plate with "authorized Cold Jet representative in Israel", under the buttons.
+- Home page, right after the hero: a Cold Jet section with the logo, the heading "the global leader in dry ice technology" (Cold Jet's own description), the bear picture and four figures: founded 1988, 250+ patents, 24,000+ machines installed, 60+ countries. Source: coldjet.com/about-cold-jet, read 24.12.2026. The source line stays under the figures.
+- Footer of every page: small logo plate with the same line.
+- Machines page: patents updated from "more than 100" (catalog) to "more than 250" (Cold Jet site).
+- Still not written anywhere: "exclusive". The exact title is waiting for Karolina.
